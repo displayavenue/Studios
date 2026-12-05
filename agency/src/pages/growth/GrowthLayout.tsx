@@ -24,6 +24,7 @@ export function GrowthLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
   const isThanks = pathname.includes("thank-you");
+  const isAdsLanding = pathname.startsWith("/lp/");
 
   useEffect(() => {
     setHideSticky(isThanks);
@@ -218,7 +219,7 @@ export function GrowthLayout() {
       {!hideSticky && !isThanks && (
         <div className="growth-sticky-cta">
           <div>
-            <strong>Plans Starting ₹30K</strong>
+            <strong>{isAdsLanding ? "Plans From ₹50K/Month" : "Plans Starting ₹30K"}</strong>
           </div>
           <a
             className="growth-sticky-cta__wa"

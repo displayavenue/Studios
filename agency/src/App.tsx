@@ -19,6 +19,7 @@ import { Certifications } from "./pages/Certifications";
 import { GrowthLayout } from "./pages/growth/GrowthLayout";
 import { Growth } from "./pages/growth/Growth";
 import { GrowthThankYou } from "./pages/growth/GrowthThankYou";
+import { AdsLanding } from "./pages/ads/AdsLanding";
 import { RoiCalculator } from "./pages/tools/RoiCalculator";
 import { SeoChecklist } from "./pages/tools/SeoChecklist";
 import { LocalSeoScore } from "./pages/tools/LocalSeoScore";
@@ -56,6 +57,7 @@ export function AppRoutes() {
         <Route element={<GrowthLayout />}>
           <Route path="growth" element={<Growth />} />
           <Route path="growth/thank-you" element={<GrowthThankYou />} />
+          <Route path="lp/:slug" element={<AdsLanding />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

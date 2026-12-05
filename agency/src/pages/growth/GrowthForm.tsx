@@ -75,10 +75,12 @@ function toggleIn(list: string[], value: string) {
 
 type Props = {
   initialPlanId?: string;
+  /** Path of the landing page this form sits on (stored with the lead). */
+  landingPage?: string;
   onSubmitted?: (leadId: string) => void;
 };
 
-export function GrowthForm({ initialPlanId = "", onSubmitted }: Props) {
+export function GrowthForm({ initialPlanId = "", landingPage = "/growth", onSubmitted }: Props) {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [data, setData] = useState<FormState>(() => ({
@@ -192,13 +194,16 @@ export function GrowthForm({ initialPlanId = "", onSubmitted }: Props) {
       last_utm_campaign: last.utm_campaign,
       last_utm_content: last.utm_content,
       fbclid: last.fbclid || first.fbclid,
+      gclid: last.gclid || first.gclid || "",
+      gbraid: last.gbraid || first.gbraid || "",
+      wbraid: last.wbraid || first.wbraid || "",
       fbp: readCookie("_fbp"),
       fbc: readCookie("_fbc"),
-      landing_page: "/growth",
+      landing_page: landingPage,
       referrer: document.referrer || "",
       device: deviceType(),
       event_id: eventId,
-      page: "/growth",
+      page: landingPage,
       website: data.website,
     };
 

@@ -8,6 +8,9 @@ export type UtmTouch = {
   utm_content: string;
   utm_term: string;
   fbclid: string;
+  gclid: string;
+  gbraid: string;
+  wbraid: string;
   captured_at: string;
 };
 
@@ -20,6 +23,9 @@ function readParams(): UtmTouch {
     utm_content: params.get("utm_content") || "",
     utm_term: params.get("utm_term") || "",
     fbclid: params.get("fbclid") || "",
+    gclid: params.get("gclid") || "",
+    gbraid: params.get("gbraid") || "",
+    wbraid: params.get("wbraid") || "",
     captured_at: new Date().toISOString(),
   };
 }
@@ -31,7 +37,10 @@ function hasAny(touch: UtmTouch) {
       touch.utm_campaign ||
       touch.utm_content ||
       touch.utm_term ||
-      touch.fbclid,
+      touch.fbclid ||
+      touch.gclid ||
+      touch.gbraid ||
+      touch.wbraid,
   );
 }
 
@@ -67,6 +76,9 @@ export function captureGrowthAttribution(): { first: UtmTouch; last: UtmTouch } 
           utm_content: "",
           utm_term: "",
           fbclid: "",
+          gclid: "",
+          gbraid: "",
+          wbraid: "",
           captured_at: new Date().toISOString(),
         };
     save(FIRST_KEY, first);

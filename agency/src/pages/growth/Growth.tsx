@@ -203,7 +203,10 @@ export function Growth() {
 
   const officeLines = cfg.officeAddressLines?.length
     ? cfg.officeAddressLines
-    : ["[INSERT VERIFIED DISPLAYAVENUE OFFICE ADDRESS HERE]"];
+    : [
+        "Office No. 44, D Wing, Shree Sharanam CHS",
+        "Unique Garden, Kanakia, Mira Road East – 401107",
+      ];
   const officePlaceholder = officeLines.some((l) => l.includes("[INSERT VERIFIED"));
   const activeSvc =
     growthServices.find((s) => s.id === activeService) || growthServices[0];
