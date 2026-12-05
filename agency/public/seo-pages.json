@@ -597,6 +597,162 @@
     "noindex": true,
     "ogType": "website"
   },
+  "/lp/lead-generation": {
+    "title": "Lead Generation Agency India | DisplayAvenue",
+    "description": "Sales-ready leads through Google Ads, Meta Ads and landing pages. Plans from ₹50,000/month.",
+    "h1": "Lead Generation Agency India",
+    "summary": "Sales-ready leads through Google Ads, Meta Ads and landing pages. Plans from ₹50,000/month.",
+    "links": [
+      {
+        "href": "/services",
+        "label": "Services"
+      },
+      {
+        "href": "/growth",
+        "label": "Growth Plan"
+      },
+      {
+        "href": "/case-studies",
+        "label": "Case Studies"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "noindex": true,
+    "ogType": "website"
+  },
+  "/lp/performance-marketing": {
+    "title": "Google & Meta Ads Agency | DisplayAvenue",
+    "description": "Google Ads and Meta Ads managed daily by a certified team. Plans from ₹50,000/month.",
+    "h1": "Google & Meta Ads Agency",
+    "summary": "Google Ads and Meta Ads managed daily by a certified team. Plans from ₹50,000/month.",
+    "links": [
+      {
+        "href": "/services",
+        "label": "Services"
+      },
+      {
+        "href": "/growth",
+        "label": "Growth Plan"
+      },
+      {
+        "href": "/case-studies",
+        "label": "Case Studies"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "noindex": true,
+    "ogType": "website"
+  },
+  "/lp/growth-partner": {
+    "title": "Full-Service Digital Marketing Agency | DisplayAvenue",
+    "description": "One team for ads, SEO, social media, website and leads. Plans from ₹50,000/month.",
+    "h1": "Full-Service Digital Marketing Agency",
+    "summary": "One team for ads, SEO, social media, website and leads. Plans from ₹50,000/month.",
+    "links": [
+      {
+        "href": "/services",
+        "label": "Services"
+      },
+      {
+        "href": "/growth",
+        "label": "Growth Plan"
+      },
+      {
+        "href": "/case-studies",
+        "label": "Case Studies"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "noindex": true,
+    "ogType": "website"
+  },
+  "/lp/exporters": {
+    "title": "Lead Generation for Manufacturers &… | DisplayAvenue",
+    "description": "Buyer and distributor enquiries from India and abroad. Plans from ₹50,000/month.",
+    "h1": "Lead Generation for Manufacturers & Exporters",
+    "summary": "Buyer and distributor enquiries from India and abroad. Plans from ₹50,000/month.",
+    "links": [
+      {
+        "href": "/services",
+        "label": "Services"
+      },
+      {
+        "href": "/growth",
+        "label": "Growth Plan"
+      },
+      {
+        "href": "/case-studies",
+        "label": "Case Studies"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "noindex": true,
+    "ogType": "website"
+  },
+  "/lp/real-estate": {
+    "title": "Real Estate Lead Generation for Builders | DisplayAvenue",
+    "description": "Site-visit leads for builders and developers. Plans from ₹50,000/month.",
+    "h1": "Real Estate Lead Generation for Builders",
+    "summary": "Site-visit leads for builders and developers. Plans from ₹50,000/month.",
+    "links": [
+      {
+        "href": "/services",
+        "label": "Services"
+      },
+      {
+        "href": "/growth",
+        "label": "Growth Plan"
+      },
+      {
+        "href": "/case-studies",
+        "label": "Case Studies"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "noindex": true,
+    "ogType": "website"
+  },
+  "/lp/healthcare": {
+    "title": "Healthcare Marketing for Hospitals & Clinics | DisplayAvenue",
+    "description": "More patient enquiries for hospitals and clinics. Plans from ₹50,000/month.",
+    "h1": "Healthcare Marketing for Hospitals & Clinics",
+    "summary": "More patient enquiries for hospitals and clinics. Plans from ₹50,000/month.",
+    "links": [
+      {
+        "href": "/services",
+        "label": "Services"
+      },
+      {
+        "href": "/growth",
+        "label": "Growth Plan"
+      },
+      {
+        "href": "/case-studies",
+        "label": "Case Studies"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "noindex": true,
+    "ogType": "website"
+  },
   "/privacy": {
     "title": "Privacy Policy | DisplayAvenue",
     "description": "DisplayAvenue privacy policy.",

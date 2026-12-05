@@ -291,6 +291,13 @@ const staticMeta = {
     "Thanks for sharing your requirements. DisplayAvenue will contact you shortly.",
     true,
   ],
+  // Google Ads landing pages (paid traffic only, kept out of search results)
+  "/lp/lead-generation": ["Lead Generation Agency India", "Sales-ready leads through Google Ads, Meta Ads and landing pages. Plans from ₹50,000/month.", true],
+  "/lp/performance-marketing": ["Google & Meta Ads Agency", "Google Ads and Meta Ads managed daily by a certified team. Plans from ₹50,000/month.", true],
+  "/lp/growth-partner": ["Full-Service Digital Marketing Agency", "One team for ads, SEO, social media, website and leads. Plans from ₹50,000/month.", true],
+  "/lp/exporters": ["Lead Generation for Manufacturers & Exporters", "Buyer and distributor enquiries from India and abroad. Plans from ₹50,000/month.", true],
+  "/lp/real-estate": ["Real Estate Lead Generation for Builders", "Site-visit leads for builders and developers. Plans from ₹50,000/month.", true],
+  "/lp/healthcare": ["Healthcare Marketing for Hospitals & Clinics", "More patient enquiries for hospitals and clinics. Plans from ₹50,000/month.", true],
   "/privacy": ["Privacy Policy", "DisplayAvenue privacy policy.", true],
   "/terms": ["Terms of Service", "DisplayAvenue terms of service.", true],
 };
