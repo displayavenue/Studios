@@ -33,6 +33,18 @@ class SiteSettings
 
     public function address(): string
     {
+        return $this->headOfficeAddress();
+    }
+
+    /** Public-facing location label (not the street address). */
+    public function locationLabel(): string
+    {
+        return (string) $this->get('location_label', 'India');
+    }
+
+    /** Full head-office street address — Mira Road kept only here. */
+    public function headOfficeAddress(): string
+    {
         return (string) $this->get(
             'address',
             'No. 44, D Wing, Shree Sharanam CHS, Kanakia, Near Fire Station, Unique Garden, Mira Road East, Mumbai – 401107, Maharashtra, India.'

@@ -213,7 +213,8 @@
   border-radius: 0;
   background: transparent;
   border: 0;
-  touch-action: none;
+  /* pan-y keeps vertical page scroll; horizontal drag still rotates the figure */
+  touch-action: pan-y;
 }
 
 .hx-turntable {
@@ -227,6 +228,7 @@
 
 .hx-turntable.is-dragging {
   cursor: grabbing;
+  touch-action: none;
 }
 
 .hx-turntable__scene {

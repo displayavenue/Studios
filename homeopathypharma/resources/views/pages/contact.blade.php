@@ -16,7 +16,8 @@
         @endif
 
         <p><strong>Phone:</strong> <a href="tel:{{ $settings->phoneTel() }}">{{ $settings->phoneDisplay() }}</a></p>
-        <p><strong>Address:</strong> {{ $settings->address() }}</p>
+        <p><strong>Location:</strong> {{ $settings->locationLabel() }}</p>
+        <p><strong>Head Office:</strong> {{ $settings->headOfficeAddress() }}</p>
 
         @if (session('status'))
             <div class="hp-status" role="status">{{ session('status') }}</div>

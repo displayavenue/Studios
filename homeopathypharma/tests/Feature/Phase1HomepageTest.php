@@ -38,6 +38,9 @@ class Phase1HomepageTest extends TestCase
         $response = $this->get('/contact');
 
         $response->assertOk();
+        $response->assertSee('Location:', false);
+        $response->assertSee('India', false);
+        $response->assertSee('Head Office:', false);
         $response->assertSee('Mira Road East', false);
         $response->assertSee('+91 8169 122333', false);
     }

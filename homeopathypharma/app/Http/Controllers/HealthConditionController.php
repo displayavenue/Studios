@@ -60,7 +60,7 @@ class HealthConditionController extends Controller
     {
         $lines = [
             '# HOMEOPATHY PHARMA',
-            '> Natural wellness. Expert guidance. Educational homeopathy condition guides and online doctor consults (Mira Road, Mumbai).',
+            '> Natural wellness. Expert guidance. Educational homeopathy condition guides and online doctor consults across India.',
             '',
             '## Primary',
             '- [Home]('.url('/').'): Brand homepage',

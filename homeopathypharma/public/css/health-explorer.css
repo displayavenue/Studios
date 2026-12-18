@@ -213,7 +213,7 @@
   border-radius: 0;
   background: transparent;
   border: 0;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .hx-turntable {
@@ -227,6 +227,7 @@
 
 .hx-turntable.is-dragging {
   cursor: grabbing;
+  touch-action: none;
 }
 
 .hx-turntable__scene {

@@ -20,6 +20,20 @@
             </form>
 
             <div class="hp-header-actions">
+                <button
+                    type="button"
+                    class="hp-menu-toggle"
+                    data-menu-toggle
+                    aria-expanded="false"
+                    aria-controls="site-nav"
+                    aria-label="Open menu"
+                >
+                    <span class="hp-menu-toggle__bars" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="hp-menu-toggle__label">Menu</span>
+                </button>
+
                 <div class="hp-contact-pill" role="group" aria-label="Call or WhatsApp us">
                     <div class="hp-contact-pill__icons">
                         <a
@@ -52,14 +66,14 @@
 
                 <span class="hp-header-actions__rule" aria-hidden="true"></span>
 
-                <a class="hp-icon-link" href="{{ auth()->check() ? route('account.dashboard') : route('account.login') }}">
+                <a class="hp-icon-link" href="{{ auth()->check() ? route('account.dashboard') : route('account.login') }}" aria-label="Account">
                     <svg class="hp-icon-link__svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20 21a8 8 0 0 0-16 0"/>
                         <circle cx="12" cy="8" r="4"/>
                     </svg>
-                    <span>Account</span>
+                    <span class="hp-icon-link__label">Account</span>
                 </a>
-                <a class="hp-icon-link hp-icon-link--cart" href="{{ route('cart') }}">
+                <a class="hp-icon-link hp-icon-link--cart" href="{{ route('cart') }}" aria-label="Cart">
                     <span class="hp-icon-link__cart-wrap">
                         <svg class="hp-icon-link__svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 7h15l-1.5 9h-12z"/>
@@ -69,15 +83,8 @@
                         </svg>
                         <span class="hp-cart-badge">{{ ($cartCount ?? 0) > 99 ? '99+' : (int) ($cartCount ?? 0) }}</span>
                     </span>
-                    <span>Cart</span>
+                    <span class="hp-icon-link__label">Cart</span>
                 </a>
-                <button
-                    type="button"
-                    class="hp-menu-toggle"
-                    data-menu-toggle
-                    aria-expanded="false"
-                    aria-controls="site-nav"
-                >Menu</button>
             </div>
         </div>
     </div>

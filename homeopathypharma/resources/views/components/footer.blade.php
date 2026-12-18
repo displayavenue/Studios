@@ -6,7 +6,7 @@
         <div class="hp-footer__grid hp-footer__grid--5">
             <div>
                 <p class="hp-footer__brand">HomeopathyPharma</p>
-                <p class="hp-footer__intro">{{ $settings->tagline() }} Genuine medicines and expert guidance from Mira Road, Mumbai.</p>
+                <p class="hp-footer__intro">{{ $settings->tagline() }} Genuine medicines and expert guidance from {{ $settings->locationLabel() }}.</p>
                 <p class="hp-footer__social">
                     @if ($settings->facebookUrl())
                         <a href="{{ $settings->facebookUrl() }}" target="_blank" rel="noopener">Facebook</a>
@@ -54,7 +54,8 @@
                 <h3>Contact Us</h3>
                 <ul class="hp-footer-contact">
                     <li><a href="tel:{{ $settings->phoneTel() }}">{{ $settings->phoneDisplay() }}</a></li>
-                    <li>{{ $settings->address() }}</li>
+                    <li><strong>Location:</strong> {{ $settings->locationLabel() }}</li>
+                    <li><strong>Head Office:</strong> {{ $settings->headOfficeAddress() }}</li>
                     <li><a href="{{ $settings->whatsappUrl() }}" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
                 </ul>
             </div>
