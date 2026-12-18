@@ -462,14 +462,16 @@ body {
     width: 100%;
   }
   .hp-header-actions {
-    gap: 0.35rem;
+    gap: 0.55rem;
     justify-content: flex-end;
     max-width: 100%;
   }
   .hp-menu-toggle {
     display: inline-flex;
     order: -1;
-    margin-right: 0.15rem;
+    margin-right: 0.2rem;
+    border-color: var(--hp-deep);
+    background: #f4f8f6;
   }
   .hp-menu-toggle__label {
     display: none;
@@ -1926,7 +1928,7 @@ img, video, svg {
   /* Hero stays identical to desktop — no crop/position overrides */
   .hp-search__btn { padding: 0 0.9rem; min-width: 4.5rem; }
   .hp-icon-link { font-size: 0.85rem; }
-  .hp-header-actions { gap: 0.3rem; }
+  .hp-header-actions { gap: 0.55rem; }
   .hp-topbar {
     font-size: 0.72rem;
     text-align: center;
