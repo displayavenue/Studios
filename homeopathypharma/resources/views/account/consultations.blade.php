@@ -17,9 +17,10 @@
     <p style="margin:0;color:#4A5548;">
         {{ $consultation->patient_name }} · {{ $consultation->patient_phone }}
         · {{ $consultation->formattedPaidAmount() }}
-        · <span style="text-transform:capitalize;">{{ $consultation->payment_status }}</span>
-        @if($consultation->paid_at)
+        @if($consultation->isPaid() && $consultation->paid_at)
             · paid {{ $consultation->paid_at->timezone('Asia/Kolkata')->format('d M Y, g:i A') }} IST
+        @else
+            · <span style="text-transform:capitalize;">{{ $consultation->payment_status }}</span>
         @endif
     </p>
     @if($consultation->preferred_window)
