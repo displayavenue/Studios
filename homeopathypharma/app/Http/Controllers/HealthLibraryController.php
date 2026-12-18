@@ -13,29 +13,60 @@ class HealthLibraryController extends Controller
     public function index(Request $request, SiteSettings $settings): View
     {
         $q = trim((string) $request->query('q', ''));
-        $categorySlug = (string) $request->query('category', '');
+        $categorySlug = trim((string) $request->query('category', ''));
+        $viewAll = $request->boolean('view') || $request->query('view') === 'all';
 
-        $articles = Article::query()
+        $categories = ArticleCategory::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->get();
+
+        $isLanding = $q === '' && $categorySlug === '' && ! $viewAll;
+
+        $featured = Article::query()
             ->published()
             ->with(['category', 'cover'])
-            ->when($q !== '', fn ($query) => $query->where(function ($inner) use ($q) {
-                $inner->where('title', 'like', "%{$q}%")
-                    ->orWhere('excerpt', 'like', "%{$q}%");
-            }))
-            ->when($categorySlug !== '', function ($query) use ($categorySlug) {
-                $query->whereHas('category', fn ($c) => $c->where('slug', $categorySlug)->published());
-            })
-            ->latest('published_at')
-            ->paginate(12)
-            ->withQueryString();
+            ->where('is_featured', true)
+            ->orderBy('sort_order')
+            ->orderByDesc('published_at')
+            ->when($isLanding, fn ($query) => $query->limit(4))
+            ->get();
+
+        $articles = null;
+        if (! $isLanding) {
+            $articles = Article::query()
+                ->published()
+                ->with(['category', 'cover'])
+                ->when($viewAll && $categorySlug === '' && $q === '', fn ($query) => $query->where('is_featured', true))
+                ->when($q !== '', fn ($query) => $query->where(function ($inner) use ($q) {
+                    $inner->where('title', 'like', "%{$q}%")
+                        ->orWhere('excerpt', 'like', "%{$q}%")
+                        ->orWhere('topic_label', 'like', "%{$q}%");
+                }))
+                ->when($categorySlug !== '', function ($query) use ($categorySlug) {
+                    $query->whereHas('category', fn ($c) => $c->where('slug', $categorySlug)->published());
+                })
+                ->orderBy('sort_order')
+                ->orderByDesc('published_at')
+                ->paginate(24)
+                ->withQueryString();
+        }
+
+        $activeCategory = $categorySlug !== ''
+            ? $categories->firstWhere('slug', $categorySlug)
+            : null;
 
         return view('pages.health-library', [
             'settings' => $settings,
             'articles' => $articles,
-            'categories' => ArticleCategory::query()->published()->orderBy('sort_order')->orderBy('name')->get(),
-            'featured' => Article::query()->published()->where('is_featured', true)->latest('published_at')->limit(3)->get(),
+            'categories' => $categories,
+            'featured' => $featured,
             'q' => $q,
             'categorySlug' => $categorySlug,
+            'viewAll' => $viewAll,
+            'isLanding' => $isLanding,
+            'activeCategory' => $activeCategory,
         ]);
     }
 
@@ -51,6 +82,7 @@ class HealthLibraryController extends Controller
             ->published()
             ->where('id', '!=', $article->id)
             ->when($article->article_category_id, fn ($q) => $q->where('article_category_id', $article->article_category_id))
+            ->orderBy('sort_order')
             ->limit(3)
             ->get();
 

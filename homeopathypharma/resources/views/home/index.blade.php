@@ -20,8 +20,6 @@
     @php($foundersData = $founders?->data() ?? [])
     @php($deals = $sections->get('deals'))
     @php($dealsData = $deals?->data() ?? [])
-    @php($library = $sections->get('health_library'))
-    @php($libraryData = $library?->data() ?? [])
     @php($testimonials = $sections->get('testimonials'))
     @php($newsletter = $sections->get('newsletter'))
     @php($newsletterData = $newsletter?->data() ?? [])
@@ -515,39 +513,6 @@
                     <footer>— {{ $foundersData['mission_attribution'] ?? $settings->brandName() }}</footer>
                 </blockquote>
             </div>
-        </div>
-    </section>
-    @endif
-
-    @if ($library)
-    <section class="hp-section" id="health-library">
-        <div class="hp-container">
-            <div class="hp-section-head hp-section-head--row">
-                <div>
-                    <h2>{{ $library->title ?? 'Health Library' }}</h2>
-                    <p>{{ $library->subtitle ?? 'Guides and educational reading from our team.' }}</p>
-                </div>
-                <a class="hp-text-link" href="{{ $libraryData['view_all_href'] ?? route('blog.index') }}">{{ $libraryData['view_all_label'] ?? 'View all posts' }}</a>
-            </div>
-            @if ($homepageBlog->isEmpty())
-                <div class="hp-empty">Blog posts appear after publishing.</div>
-            @else
-                <div class="hp-blog-grid">
-                    @foreach ($homepageBlog as $post)
-                        <article class="hp-blog-card">
-                            <a class="hp-blog-card__media" href="{{ route('health-library.show', $post->slug) }}" style="background-image:url('https://picsum.photos/seed/hp-blog-{{ $post->slug }}/640/400')" aria-label="{{ $post->title }}"></a>
-                            <div class="hp-blog-card__body">
-                                <h3><a href="{{ route('health-library.show', $post->slug) }}">{{ $post->title }}</a></h3>
-                                @if ($post->excerpt)<p>{{ \Illuminate\Support\Str::limit($post->excerpt, 110) }}</p>@endif
-                                <p class="hp-muted">
-                                    @if ($post->published_at){{ $post->published_at->timezone('Asia/Kolkata')->format('d M Y') }} · @endif
-                                    5 min read
-                                </p>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-            @endif
         </div>
     </section>
     @endif

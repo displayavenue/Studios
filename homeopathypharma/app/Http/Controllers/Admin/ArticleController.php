@@ -71,7 +71,10 @@ class ArticleController extends Controller
             'content_type' => ['required', 'in:article,blog,case_study'],
             'article_category_id' => ['nullable', 'exists:article_categories,id'],
             'excerpt' => ['nullable', 'string', 'max:500'],
+            'topic_label' => ['nullable', 'string', 'max:120'],
             'body' => ['nullable', 'string'],
+            'reading_time_minutes' => ['nullable', 'integer', 'min:1', 'max:30'],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
             'cover_media_id' => ['nullable', 'exists:media_assets,id'],
             'author_name' => ['nullable', 'string', 'max:120'],
             'seo_title' => ['nullable', 'string', 'max:190'],
@@ -84,6 +87,8 @@ class ArticleController extends Controller
         $data['slug'] = Str::slug(($data['slug'] ?? '') ?: $data['title']);
         $data['is_featured'] = $request->boolean('is_featured');
         $data['show_on_homepage'] = $request->boolean('show_on_homepage');
+        $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
+        $data['reading_time_minutes'] = $data['reading_time_minutes'] ?? null;
         $data['created_by'] = $article?->created_by ?? $request->user()?->id;
         if ($data['status'] === 'published' && empty($article?->published_at)) {
             $data['published_at'] = now();

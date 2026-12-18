@@ -468,8 +468,8 @@ body {
   }
   .hp-menu-toggle {
     display: inline-flex;
-    order: -1;
-    margin-right: 0.2rem;
+    order: 10;
+    margin-left: 0.15rem;
     border-color: var(--hp-deep);
     background: #f4f8f6;
   }

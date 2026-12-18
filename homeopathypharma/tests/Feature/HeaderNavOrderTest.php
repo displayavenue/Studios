@@ -30,19 +30,23 @@ class HeaderNavOrderTest extends TestCase
             $nav
         );
         $this->assertMatchesRegularExpression(
-            '/Knowledge Centre[\s\S]*?Understanding Homeopathy[\s\S]*?Myths vs Facts[\s\S]*?FAQ\'s/i',
+            '/Knowledge Centre[\s\S]*?Understanding Homeopathy[\s\S]*?Health Library[\s\S]*?Myths vs Facts[\s\S]*?FAQ\'s/i',
             $nav
         );
         $this->assertMatchesRegularExpression(
             '/>\s*More\s*<[\s\S]*?About Us[\s\S]*?Contact Us[\s\S]*?Track Order[\s\S]*?Need Help\?/i',
             $nav
         );
-
-        $this->assertStringNotContainsString('Health Library', $nav);
         $this->assertStringNotContainsString('hp-nav-link--pill', $html);
         $this->assertDoesNotMatchRegularExpression(
             '/Conditions[\s\S]*?Myths vs Facts[\s\S]*?Area of Consultation/i',
             $nav
+        );
+
+        // Mobile menu sits after Account + Cart in the header actions cluster.
+        $this->assertMatchesRegularExpression(
+            '/aria-label="Account"[\s\S]*?aria-label="Cart"[\s\S]*?data-menu-toggle/i',
+            $html
         );
     }
 }

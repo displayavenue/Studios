@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Article;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\DoctorProfile;
@@ -68,25 +67,6 @@ class HomeController extends Controller
             ->limit(6)
             ->get();
 
-        $homepageBlog = Article::query()
-            ->published()
-            ->blog()
-            ->where(function ($q) {
-                $q->where('show_on_homepage', true)->orWhere('is_featured', true);
-            })
-            ->latest('published_at')
-            ->limit(5)
-            ->get();
-
-        if ($homepageBlog->isEmpty()) {
-            $homepageBlog = Article::query()
-                ->published()
-                ->blog()
-                ->latest('published_at')
-                ->limit(5)
-                ->get();
-        }
-
         return view('home.index', [
             'settings' => $settings,
             'sections' => $sections,
@@ -98,7 +78,6 @@ class HomeController extends Controller
             'homepageDoctors' => $homepageDoctors,
             'homepageFounders' => $homepageFounders,
             'homepageTestimonials' => $homepageTestimonials,
-            'homepageBlog' => $homepageBlog,
         ]);
     }
 

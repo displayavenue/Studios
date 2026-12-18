@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Article extends Model
 {
     protected $fillable = [
-        'article_category_id', 'title', 'slug', 'content_type', 'excerpt', 'body', 'cover_media_id',
-        'author_name', 'seo_title', 'seo_description', 'is_featured', 'show_on_homepage', 'status',
-        'published_at', 'created_by',
+        'article_category_id', 'title', 'slug', 'content_type', 'excerpt', 'topic_label', 'body',
+        'cover_media_id', 'author_name', 'seo_title', 'seo_description', 'is_featured',
+        'show_on_homepage', 'reading_time_minutes', 'sort_order', 'status', 'published_at', 'created_by',
     ];
 
     protected function casts(): array
@@ -20,7 +20,30 @@ class Article extends Model
             'is_featured' => 'boolean',
             'show_on_homepage' => 'boolean',
             'published_at' => 'datetime',
+            'reading_time_minutes' => 'integer',
+            'sort_order' => 'integer',
         ];
+    }
+
+    public function readingTimeMinutes(): int
+    {
+        if ($this->reading_time_minutes) {
+            return max(1, (int) $this->reading_time_minutes);
+        }
+
+        $words = str_word_count(strip_tags((string) $this->body));
+
+        return max(1, (int) ceil($words / 200));
+    }
+
+    public function readingTimeLabel(): string
+    {
+        return $this->readingTimeMinutes().' min read';
+    }
+
+    public function topicBadge(): string
+    {
+        return strtoupper((string) ($this->topic_label ?: $this->category?->name ?: 'Health Library'));
     }
 
     public function scopeCaseStudies(Builder $query): Builder

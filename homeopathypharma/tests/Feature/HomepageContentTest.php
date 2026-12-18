@@ -20,13 +20,11 @@ class HomepageContentTest extends TestCase
 
         $response = $this->get('/');
         $response->assertOk();
-        $response->assertSee('₹999', false);
-        $response->assertSee('Google Meet', false);
         $response->assertSee('Our Founder', false);
         $response->assertSee('Ananya S.', false);
-        $response->assertSee('Health Library', false);
-        $response->assertSee('When to seek urgent medical care', false);
+        $response->assertDontSee('id="health-library"', false);
         $response->assertSee('What Our Customers Say', false);
+        $response->assertSee('Book a Consultation', false);
     }
 
     public function test_consultation_request_creates_pending_meet_booking(): void

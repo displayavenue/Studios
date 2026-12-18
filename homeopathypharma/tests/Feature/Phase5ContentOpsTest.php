@@ -38,6 +38,8 @@ class Phase5ContentOpsTest extends TestCase
             'excerpt' => 'Safe excerpt',
             'body' => 'Published body',
             'status' => 'published',
+            'is_featured' => true,
+            'sort_order' => 1,
             'published_at' => now(),
         ]);
 
