@@ -13,20 +13,30 @@ class ConsultationRequestController extends Controller
     public function index(Request $request): View
     {
         $status = (string) $request->query('status', '');
+        $paymentStatus = (string) $request->query('payment_status', '');
+        $q = trim((string) $request->query('q', ''));
 
         $requests = ConsultationRequest::query()
-            ->with('doctor')
-            ->when($status !== '', fn ($q) => $q->where('status', $status))
+            ->with(['doctor', 'payment'])
+            ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->when($paymentStatus !== '', fn ($query) => $query->where('payment_status', $paymentStatus))
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($inner) use ($q) {
+                    $inner->where('patient_name', 'like', '%'.$q.'%')
+                        ->orWhere('patient_phone', 'like', '%'.$q.'%')
+                        ->orWhere('number', 'like', '%'.$q.'%');
+                });
+            })
             ->latest()
             ->paginate(25)
             ->withQueryString();
 
-        return view('admin.consultations.index', compact('requests', 'status'));
+        return view('admin.consultations.index', compact('requests', 'status', 'paymentStatus', 'q'));
     }
 
     public function show(ConsultationRequest $consultation): View
     {
-        $consultation->load('doctor');
+        $consultation->load(['doctor', 'payment', 'user']);
 
         return view('admin.consultations.show', ['consultation' => $consultation]);
     }

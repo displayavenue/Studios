@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Account\AddressController;
 use App\Http\Controllers\Account\AuthController as AccountAuthController;
+use App\Http\Controllers\Account\ConsultationController as AccountConsultationController;
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Admin\AppointmentController as AdminAppointmentController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Admin\AuditLogController as AdminAuditLogController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\BrandController as AdminBrandController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\ConsultationPaymentController as AdminConsultationPaymentController;
 use App\Http\Controllers\Admin\ConsultationRequestController as AdminConsultationRequestController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
@@ -144,6 +146,8 @@ Route::prefix('account')->name('account.')->group(function () {
         Route::delete('/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
         Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders');
         Route::get('/orders/{order}', [AccountOrderController::class, 'show'])->name('orders.show');
+        Route::get('/consultations', [AccountConsultationController::class, 'index'])->name('consultations');
+        Route::get('/consultations/{consultation}', [AccountConsultationController::class, 'show'])->name('consultations.show');
         Route::get('/appointments', function () {
             $appointments = Appointment::query()
                 ->where('user_id', auth()->id())
@@ -179,6 +183,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('appointments/{appointment}', [AdminAppointmentController::class, 'show'])->name('appointments.show');
         Route::put('appointments/{appointment}', [AdminAppointmentController::class, 'update'])->name('appointments.update');
         Route::get('consultations', [AdminConsultationRequestController::class, 'index'])->name('consultations.index');
+        Route::get('consultation-payments', [AdminConsultationPaymentController::class, 'index'])->name('consultation-payments.index');
         Route::get('consultations/{consultation}', [AdminConsultationRequestController::class, 'show'])->name('consultations.show');
         Route::put('consultations/{consultation}', [AdminConsultationRequestController::class, 'update'])->name('consultations.update');
         Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');

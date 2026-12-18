@@ -52,4 +52,25 @@ class ConsultationRequest extends Model
     {
         return '₹'.number_format($this->fee_paise / 100, 0);
     }
+
+    public function formattedPaidAmount(): string
+    {
+        $amount = $this->payment?->amount_paise ?? $this->fee_paise;
+
+        return '₹'.number_format($amount / 100, 0);
+    }
+
+    public function scopeForAccountUser($query, User $user)
+    {
+        return $query->where(function ($inner) use ($user) {
+            $inner->where('user_id', $user->id);
+
+            $digits = preg_replace('/\D+/', '', (string) $user->phone);
+            if ($digits !== '' && strlen($digits) >= 10) {
+                $last10 = substr($digits, -10);
+                $inner->orWhere('patient_phone', $user->phone)
+                    ->orWhere('patient_phone', 'like', '%'.$last10);
+            }
+        });
+    }
 }
