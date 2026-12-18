@@ -60,6 +60,49 @@
 </div>
 @endif
 @endif
+
+<section class="hp-doctor-experiences" aria-labelledby="patient-experiences-heading">
+    <h2 id="patient-experiences-heading">Patient experiences</h2>
+    <p class="hp-doctor-experiences__note">Individual patient experiences with {{ $doctor->full_name }}. These stories are not evidence of treatment effectiveness.</p>
+    <p class="hp-btn-row" style="margin-bottom:1rem;">
+        <a class="hp-btn hp-btn--secondary" href="{{ route('reviews.index', ['filter' => 'consultations']) }}#write-review">Write a consultation review</a>
+    </p>
+    @if (($patientExperiences ?? collect())->isEmpty())
+        <div class="hp-empty">Verified patient experiences for this doctor will appear here after review.</div>
+    @else
+        <div class="hp-reviews__list">
+            @foreach ($patientExperiences as $review)
+                <article class="hp-review-card">
+                    <div class="hp-review-card__top">
+                        <div class="hp-review-card__who">
+                            <span class="hp-review-card__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($review->displayName(), 0, 1)) }}</span>
+                            <div>
+                                <strong>{{ $review->displayName() }}</strong>
+                                <p class="hp-muted">{{ $review->is_verified ? 'Verified customer' : 'Patient' }}</p>
+                            </div>
+                        </div>
+                        @if ($review->is_verified)
+                            <span class="hp-review-card__badge">Verified</span>
+                        @endif
+                    </div>
+                    <div class="hp-review-card__stars" aria-label="{{ $review->consultation_rating ?: $review->rating }} out of 5 stars">
+                        @php($stars = (int) ($review->consultation_rating ?: $review->rating))
+                        @for ($i = 1; $i <= 5; $i++)
+                            <span class="{{ $i <= $stars ? 'is-on' : '' }}" aria-hidden="true">★</span>
+                        @endfor
+                    </div>
+                    <p class="hp-review-card__body">{{ $review->doctor_experience ?: $review->body }}</p>
+                    <div class="hp-review-card__meta">
+                        Consultation
+                        @if ($review->published_at)
+                            · {{ $review->published_at->timezone('Asia/Kolkata')->format('d M Y') }}
+                        @endif
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    @endif
+</section>
 </div>
 </section>
 @endsection

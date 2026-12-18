@@ -37,6 +37,7 @@
             <a href="{{ route('admin.appointments.index') }}" class="{{ str_starts_with($route, 'admin.appointments') ? 'is-active' : '' }}">Appointments</a>
             <a href="{{ route('admin.articles.index') }}" class="{{ str_starts_with($route, 'admin.articles') || str_starts_with($route, 'admin.article-categories') ? 'is-active' : '' }}">Blog &amp; Library</a>
             <a href="{{ route('admin.testimonials.index') }}" class="{{ str_starts_with($route, 'admin.testimonials') ? 'is-active' : '' }}">Testimonials</a>
+            <a href="{{ route('admin.reviews.index') }}" class="{{ str_starts_with($route, 'admin.reviews') ? 'is-active' : '' }}">Customer reviews</a>
             <a href="{{ route('admin.gallery.index') }}" class="{{ str_starts_with($route, 'admin.gallery') ? 'is-active' : '' }}">Gallery</a>
             <a href="{{ route('admin.policies.index') }}" class="{{ str_starts_with($route, 'admin.policies') ? 'is-active' : '' }}">Policies</a>
             <a href="{{ route('admin.pages.index') }}" class="{{ str_starts_with($route, 'admin.pages') ? 'is-active' : '' }}">Content pages</a>

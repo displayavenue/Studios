@@ -158,6 +158,7 @@
                     <div class="hp-nav-panel" role="menu">
                         <a href="{{ route('about') }}">About Us</a>
                         <a href="{{ route('contact.show') }}">Contact Us</a>
+                        <a href="{{ route('reviews.index') }}">Reviews</a>
                         <a href="{{ route('account.dashboard') }}">Track Order</a>
                         <a href="{{ route('contact.show') }}">Need Help?</a>
                     </div>

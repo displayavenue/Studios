@@ -80,6 +80,11 @@ class DoctorProfile extends Model
         return $this->hasMany(Appointment::class);
     }
 
+    public function customerReviews(): HasMany
+    {
+        return $this->hasMany(CustomerReview::class);
+    }
+
     public function scopePubliclyListed(Builder $query): Builder
     {
         return $query

@@ -34,7 +34,7 @@ class HeaderNavOrderTest extends TestCase
             $nav
         );
         $this->assertMatchesRegularExpression(
-            '/>\s*More\s*<[\s\S]*?About Us[\s\S]*?Contact Us[\s\S]*?Track Order[\s\S]*?Need Help\?/i',
+            '/>\s*More\s*<[\s\S]*?About Us[\s\S]*?Contact Us[\s\S]*?Reviews[\s\S]*?Track Order[\s\S]*?Need Help\?/i',
             $nav
         );
         $this->assertStringNotContainsString('hp-nav-link--pill', $html);
