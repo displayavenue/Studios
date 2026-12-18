@@ -100,6 +100,15 @@ Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews.index'
 Route::post('/reviews', [ReviewController::class, 'store'])
     ->middleware('throttle:20,1')
     ->name('reviews.store');
+
+/** Shareable patient review form — no site header/nav/footer (standalone only). */
+Route::get('/leave-review', [ReviewController::class, 'share'])->name('reviews.share');
+Route::get('/leave-review/doctor/{doctorSlug}', [ReviewController::class, 'share'])
+    ->name('reviews.share.doctor');
+Route::post('/leave-review', [ReviewController::class, 'storeShare'])
+    ->middleware('throttle:20,1')
+    ->name('reviews.share.store');
+
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/gallery', GalleryController::class)->name('gallery');
 

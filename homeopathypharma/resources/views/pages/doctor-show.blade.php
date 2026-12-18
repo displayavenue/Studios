@@ -64,9 +64,11 @@
 <section class="hp-doctor-experiences" aria-labelledby="patient-experiences-heading">
     <h2 id="patient-experiences-heading">Patient experiences</h2>
     <p class="hp-doctor-experiences__note">Individual patient experiences with {{ $doctor->full_name }}. These stories are not evidence of treatment effectiveness.</p>
-    <p class="hp-btn-row" style="margin-bottom:1rem;">
-        <a class="hp-btn hp-btn--secondary" href="{{ route('reviews.index', ['filter' => 'consultations']) }}#write-review">Write a consultation review</a>
-    </p>
+
+    @if (session('status'))
+        <p class="hp-reviews__flash" role="status">{{ session('status') }}</p>
+    @endif
+
     @if (($patientExperiences ?? collect())->isEmpty())
         <div class="hp-empty">Verified patient experiences for this doctor will appear here after review.</div>
     @else
@@ -102,7 +104,35 @@
             @endforeach
         </div>
     @endif
+
+    <div class="hp-doctor-experiences__form" id="write-consultation-review">
+        @include('partials.review-form-doctor', [
+            'doctor' => $doctor,
+            'formAction' => route('reviews.store'),
+            'redirectField' => 'doctor',
+        ])
+    </div>
 </section>
 </div>
 </section>
+
+@push('scripts')
+<script>
+(function () {
+  document.querySelectorAll('[data-star-rating]').forEach(function (group) {
+    var inputs = group.querySelectorAll('input[type="radio"]');
+    function paint() {
+      var val = 0;
+      inputs.forEach(function (input) { if (input.checked) val = parseInt(input.value, 10); });
+      inputs.forEach(function (input) {
+        var star = input.parentElement.querySelector('span[aria-hidden]');
+        if (star) star.classList.toggle('is-on', parseInt(input.value, 10) <= val);
+      });
+    }
+    inputs.forEach(function (input) { input.addEventListener('change', paint); });
+    paint();
+  });
+})();
+</script>
+@endpush
 @endsection

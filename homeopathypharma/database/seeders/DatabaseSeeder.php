@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             FaqSeeder::class,
             HealthLibrarySeeder::class,
             ReviewDoctorsSeeder::class,
+            CustomerReviewsFromTestimonialsSeeder::class,
         ]);
     }
 }
