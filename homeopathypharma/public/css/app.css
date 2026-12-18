@@ -1820,8 +1820,6 @@ a.hp-pagination__box:hover {
 
 .hp-hl__title {
   margin: 0;
-  padding-left: 0.85rem;
-  border-left: 3px solid var(--hp-deep);
   font-family: var(--hp-serif);
   font-size: clamp(1.85rem, 3vw, 2.45rem);
   font-weight: 700;
@@ -1856,8 +1854,17 @@ a.hp-pagination__box:hover {
   margin-bottom: 1.75rem;
 }
 
+.hp-hl__search-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
 .hp-hl__search {
-  max-width: 22rem;
+  flex: 1 1 16rem;
+  max-width: 28rem;
+  margin: 0;
 }
 
 .hp-hl__chips {
@@ -1890,7 +1897,9 @@ a.hp-pagination__box:hover {
 }
 
 .hp-hl__filter-btn {
-  justify-self: start;
+  flex: 0 0 auto;
+  align-self: flex-end;
+  min-height: 2.65rem;
 }
 
 .hp-hl-featured {

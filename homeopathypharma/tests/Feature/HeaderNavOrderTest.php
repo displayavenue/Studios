@@ -42,5 +42,11 @@ class HeaderNavOrderTest extends TestCase
             '/Conditions[\s\S]*?Myths vs Facts[\s\S]*?Area of Consultation/i',
             $nav
         );
+
+        // Mobile menu sits after Account + Cart in the header actions cluster.
+        $this->assertMatchesRegularExpression(
+            '/aria-label="Account"[\s\S]*?aria-label="Cart"[\s\S]*?data-menu-toggle/i',
+            $html
+        );
     }
 }

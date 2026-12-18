@@ -20,20 +20,6 @@
             </form>
 
             <div class="hp-header-actions">
-                <button
-                    type="button"
-                    class="hp-menu-toggle"
-                    data-menu-toggle
-                    aria-expanded="false"
-                    aria-controls="site-nav"
-                    aria-label="Open menu"
-                >
-                    <span class="hp-menu-toggle__bars" aria-hidden="true">
-                        <span></span><span></span><span></span>
-                    </span>
-                    <span class="hp-menu-toggle__label">Menu</span>
-                </button>
-
                 <div class="hp-contact-pill" role="group" aria-label="Call or WhatsApp us">
                     <div class="hp-contact-pill__icons">
                         <a
@@ -85,6 +71,20 @@
                     </span>
                     <span class="hp-icon-link__label">Cart</span>
                 </a>
+
+                <button
+                    type="button"
+                    class="hp-menu-toggle"
+                    data-menu-toggle
+                    aria-expanded="false"
+                    aria-controls="site-nav"
+                    aria-label="Open menu"
+                >
+                    <span class="hp-menu-toggle__bars" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="hp-menu-toggle__label">Menu</span>
+                </button>
             </div>
         </div>
     </div>

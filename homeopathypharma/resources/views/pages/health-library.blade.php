@@ -30,16 +30,18 @@
             @if ($viewAll)
                 <input type="hidden" name="view" value="all">
             @endif
-            <label class="hp-label hp-hl__search">Search
-                <input class="hp-input" type="search" name="q" value="{{ $q }}" placeholder="Search articles">
-            </label>
+            <div class="hp-hl__search-row">
+                <label class="hp-label hp-hl__search">Search
+                    <input class="hp-input" type="search" name="q" value="{{ $q }}" placeholder="Search articles">
+                </label>
+                <button class="hp-btn hp-btn--primary hp-hl__filter-btn" type="submit">Search</button>
+            </div>
             <div class="hp-hl__chips" aria-label="Category filters">
                 <a class="hp-hl__chip {{ $categorySlug === '' ? 'is-active' : '' }}" href="{{ route('health-library.index', array_filter(['view' => $viewAll ? 'all' : null, 'q' => $q ?: null])) }}">All topics</a>
                 @foreach ($categories as $category)
                     <a class="hp-hl__chip {{ $categorySlug === $category->slug ? 'is-active' : '' }}" href="{{ route('health-library.index', array_filter(['category' => $category->slug, 'q' => $q ?: null])) }}">{{ $category->name }}</a>
                 @endforeach
             </div>
-            <button class="hp-btn hp-btn--primary hp-hl__filter-btn" type="submit">Search</button>
         </form>
 
         @if ($isLanding)
