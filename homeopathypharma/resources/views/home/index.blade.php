@@ -153,8 +153,21 @@
             @else
                 <div class="hp-concern-grid">
                     @foreach ($homepageCategories as $category)
+                        @php($concernImage = $category->image?->publicUrl())
                         <a class="hp-concern-card" href="{{ route('shop.category', $category->slug) }}">
-                            <span class="hp-concern-card__media" style="background-image:url('{{ $category->image?->publicUrl() ?: 'https://picsum.photos/seed/hp-'.\Illuminate\Support\Str::slug($category->slug).'/400/400' }}')"></span>
+                            @if ($concernImage)
+                                <img
+                                    class="hp-concern-card__media"
+                                    src="{{ $concernImage }}"
+                                    alt="{{ $category->name }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    width="400"
+                                    height="400"
+                                >
+                            @else
+                                <span class="hp-concern-card__media hp-concern-card__media--empty" aria-hidden="true"></span>
+                            @endif
                             <span class="hp-concern-card__label">
                                 {{ $category->name }}
                                 <span aria-hidden="true">→</span>
@@ -191,40 +204,57 @@
     </section>
     @endif
 
-    @if ($featured)
-    <section class="hp-section" id="popular-medicines">
+    @if ($featured || $deals)
+    <section class="hp-section" id="popular-medicines" aria-label="Popular medicines and deals">
         <div class="hp-container">
-            <div class="hp-section-head hp-section-head--row">
-                <div>
-                    <h2>{{ $featured->title ?? 'Popular Homeopathic Medicines' }}</h2>
-                    <p>{{ $featured->subtitle ?? 'Everyday essentials from trusted brands.' }}</p>
-                </div>
-                <a class="hp-text-link" href="{{ route('shop.index', ['collection' => 'popular']) }}">{{ $featuredData['view_all_label'] ?? 'View all' }}</a>
-            </div>
-            @if ($featuredProducts->isEmpty())
-                <div class="hp-empty">Mark products as Popular in admin to show them here.</div>
-            @else
-                @include('partials.product-cards', ['products' => $featuredProducts])
-            @endif
-        </div>
-    </section>
-    @endif
+            <div class="hp-collection-cards">
+                @if ($featured)
+                <a class="hp-collection-card" href="{{ route('shop.index', ['collection' => 'popular']) }}">
+                    <span class="hp-collection-card__art" aria-hidden="true">
+                        <svg viewBox="0 0 160 160" width="140" height="140" fill="none">
+                            <circle cx="80" cy="80" r="70" fill="#eef6f2"/>
+                            <path d="M58 98h44c3 0 5 2 5 5v6H53v-6c0-3 2-5 5-5Z" fill="#0b5143"/>
+                            <path d="M62 98V72c0-10 8-18 18-18s18 8 18 18v26" stroke="#0b5143" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M88 54c8-10 22-12 28-6" stroke="#2f7a5c" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="118" cy="46" rx="10" ry="6" fill="#7fbf8e"/>
+                            <ellipse cx="108" cy="52" rx="8" ry="5" fill="#5ea977"/>
+                            <circle cx="74" cy="78" r="3" fill="#fff"/>
+                            <circle cx="86" cy="84" r="2.5" fill="#fff"/>
+                        </svg>
+                    </span>
+                    <span class="hp-collection-card__rule" aria-hidden="true"></span>
+                    <span class="hp-collection-card__body">
+                        <span class="hp-collection-card__title">{{ $featured->title ?? 'Popular Homeopathic Medicines' }}</span>
+                        <span class="hp-collection-card__text">{{ $featured->subtitle ?? 'A curated range of trusted remedies for common concerns.' }}</span>
+                        <span class="hp-collection-card__cta">{{ $featuredData['view_all_label'] ?? 'View all' }} <span aria-hidden="true">→</span></span>
+                    </span>
+                </a>
+                @endif
 
-    @if ($deals)
-    <section class="hp-section hp-section--soft" id="super-deals">
-        <div class="hp-container">
-            <div class="hp-section-head hp-section-head--row">
-                <div>
-                    <h2>{{ $deals->title ?? 'Super Saving Deals' }}</h2>
-                    <p>{{ $deals->subtitle ?? 'Limited-time savings on selected medicines.' }}</p>
-                </div>
-                <a class="hp-text-link" href="{{ route('shop.index', ['collection' => 'super-saving']) }}">{{ $dealsData['view_all_label'] ?? 'See deals' }}</a>
+                @if ($deals)
+                <a class="hp-collection-card" href="{{ route('shop.index', ['collection' => 'super-saving']) }}">
+                    <span class="hp-collection-card__art" aria-hidden="true">
+                        <svg viewBox="0 0 160 160" width="140" height="140" fill="none">
+                            <circle cx="80" cy="80" r="70" fill="#eef6f2"/>
+                            <rect x="48" y="70" width="64" height="48" rx="6" stroke="#0b5143" stroke-width="5" fill="#fff"/>
+                            <path d="M48 86h64" stroke="#0b5143" stroke-width="5"/>
+                            <path d="M80 70v48" stroke="#0b5143" stroke-width="5"/>
+                            <path d="M68 70c0-10 6-16 12-16s12 6 12 16" stroke="#0b5143" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M104 58c10-8 22-6 26 2" stroke="#2f7a5c" stroke-width="4" stroke-linecap="round"/>
+                            <ellipse cx="128" cy="52" rx="10" ry="6" fill="#7fbf8e"/>
+                            <ellipse cx="118" cy="58" rx="8" ry="5" fill="#5ea977"/>
+                        </svg>
+                    </span>
+                    <span class="hp-collection-card__rule" aria-hidden="true"></span>
+                    <span class="hp-collection-card__body">
+                        <span class="hp-collection-card__badge">Limited-time Savings</span>
+                        <span class="hp-collection-card__title">{{ $deals->title ?? 'Super Saving Deals' }}</span>
+                        <span class="hp-collection-card__text">{{ $deals->subtitle ?? 'Value packs and exclusive offers on select remedies.' }}</span>
+                        <span class="hp-collection-card__cta">{{ $dealsData['view_all_label'] ?? 'View all' }} <span aria-hidden="true">→</span></span>
+                    </span>
+                </a>
+                @endif
             </div>
-            @if ($dealProducts->isEmpty())
-                <div class="hp-empty">Mark products as Super Saving in admin to show them here.</div>
-            @else
-                @include('partials.product-cards', ['products' => $dealProducts])
-            @endif
         </div>
     </section>
     @endif

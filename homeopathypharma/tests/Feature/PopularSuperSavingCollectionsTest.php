@@ -64,11 +64,22 @@ class PopularSuperSavingCollectionsTest extends TestCase
         $home = $this->get('/')->assertOk();
         $home->assertSee(route('shop.index', ['collection' => 'popular']), false);
         $home->assertSee(route('shop.index', ['collection' => 'super-saving']), false);
-        $home->assertSee('Bakson Pop A', false);
-        $home->assertSee('Bjain Pop A', false);
-        $home->assertSee('Wheezal Pop A', false);
-        $home->assertSee('Bakson Deal A', false);
-        $home->assertSee('Bjain Deal A', false);
+        $home->assertSee('Popular Homeopathic Medicines', false);
+        $home->assertSee('Super Saving Deals', false);
+        $home->assertSee('View all', false);
+        // Products stay on collection pages — homepage only shows the entry cards.
+        $home->assertDontSee('Bakson Pop A', false);
+        $home->assertDontSee('Bjain Deal A', false);
+
+        $this->get(route('shop.index', ['collection' => 'popular']))
+            ->assertOk()
+            ->assertSee('Bakson Pop A', false)
+            ->assertSee('Bjain Pop A', false)
+            ->assertSee('Wheezal Pop A', false);
+        $this->get(route('shop.index', ['collection' => 'super-saving']))
+            ->assertOk()
+            ->assertSee('Bakson Deal A', false)
+            ->assertSee('Bjain Deal A', false);
     }
 
     public function test_mark_brand_highlights_covers_all_published_brands(): void
