@@ -151,6 +151,9 @@ php artisan db:seed --class=SiteSettingsSeeder --force
 php artisan db:seed --class=HomepageSectionSeeder --force
 php artisan db:seed --class=PolicyPageSeeder --force
 php artisan db:seed --class=AdminUserSeeder --force
+php artisan db:seed --class=HomepageContentSeeder --force || true
+php artisan db:seed --class=ReviewDoctorsSeeder --force || true
+php artisan db:seed --class=CustomerReviewsFromTestimonialsSeeder --force || true
 # Hostinger often disables exec(); create the public storage link manually.
 rm -f "$APP/public/storage"
 ln -s "$APP/storage/app/public" "$APP/public/storage" || true
