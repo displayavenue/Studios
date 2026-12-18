@@ -22,7 +22,7 @@ class HealthConditionContentBuilder
 
     /** @var list<string> */
     private array $cities = [
-        'Mira Road', 'Mumbai', 'Thane', 'Navi Mumbai', 'Pune', 'Bengaluru', 'Hyderabad', 'Delhi NCR',
+        'India', 'Mumbai', 'Thane', 'Navi Mumbai', 'Pune', 'Bengaluru', 'Hyderabad', 'Delhi NCR',
         'Ahmedabad', 'Surat', 'Jaipur', 'Chennai', 'Kolkata', 'Indore', 'Nagpur',
     ];
 
@@ -65,7 +65,7 @@ class HealthConditionContentBuilder
                 Str::lower($title),
                 'homeopathy for '.$title,
                 $category.' homeopathy',
-                'homeopathy Mira Road',
+                'homeopathy India',
                 'online homeopathy consult',
             ],
             'is_indexed' => true,
@@ -86,7 +86,7 @@ class HealthConditionContentBuilder
     {
         return 'Looking for clear, practical information on '.$title.'? This page covers what people usually mean by '.$focus
             .', everyday triggers in the '.$category.' space, and how our doctors take a detailed case during a ₹999 Google Meet session. '
-            .'Content is educational and India-focused for patients in Mira Road, Mumbai, and online across India.';
+            .'Content is educational and India-focused for patients across India.';
     }
 
     private function longDescription(string $title, string $category, string $focus): string
@@ -108,7 +108,7 @@ class HealthConditionContentBuilder
             'Track a simple symptom diary for '.$title.': date, intensity (1–10), triggers, and relief measures. Avoid self-prescribing potent medicines without guidance. Keep follow-ups with your primary physician for conditions that need monitoring. If you want practitioner support, book an online session or WhatsApp our team to schedule a Google Meet consult.',
 
             '## Care at HOMEOPATHY PHARMA',
-            'We are based in Mira Road East, Mumbai, and offer doctor consultations online. Educational pages like this one on '.$title.' help you prepare for a visit. They are not personal medical advice, diagnoses, or cure guarantees. Your published doctor profile, registration details, and session fee are shown on our Doctors pages before you book.',
+            'We serve patients across India and offer doctor consultations online. Educational pages like this one on '.$title.' help you prepare for a visit. They are not personal medical advice, diagnoses, or cure guarantees. Your published doctor profile, registration details, and session fee are shown on our Doctors pages before you book.',
         ];
 
         return implode("\n\n", $paragraphs);
@@ -160,7 +160,7 @@ class HealthConditionContentBuilder
             'Online consult for '.$category.' concerns was organised. Fee was as listed.',
             'Appreciated the disclaimer-first approach on '.$title.' and the focus on red flags.',
             'Doctor explained how homeopathy individualises '.$title.' instead of one generic medicine.',
-            'From Mira Road area — easy to call and book for '.$title.' guidance.',
+            'Based in India — easy to call and book for '.$title.' guidance.',
             'Follow-up reminders were clear. Useful supportive advice alongside my regular physician care.',
             'Straightforward booking. The '.$title.' FAQ on the site matched what we discussed.',
             'Professional tone, no miracle claims — exactly what I wanted while researching '.$title.'.',

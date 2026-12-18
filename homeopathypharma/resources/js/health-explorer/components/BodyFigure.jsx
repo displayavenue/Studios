@@ -310,11 +310,47 @@ export default function BodyFigure({
     setDragging(true);
   }, [endDrag, onYawChange, stopInertia]);
 
+  /**
+   * Allow vertical page scroll on touch. Only capture as a yaw drag once
+   * horizontal movement clearly wins over vertical (mobile anatomy scroll fix).
+   */
   const beginFromEvent = (e) => {
-    if (e.button !== 0) return;
+    if (e.button != null && e.button !== 0) return;
     if (e.target.closest('.hx-dot')) return;
-    e.preventDefault();
-    startDrag(e.clientX);
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const pointerId = e.pointerId;
+    let decided = false;
+
+    const cleanup = () => {
+      window.removeEventListener('pointermove', onDecideMove);
+      window.removeEventListener('pointerup', onDecideUp);
+      window.removeEventListener('pointercancel', onDecideUp);
+    };
+
+    const onDecideUp = () => {
+      cleanup();
+    };
+
+    const onDecideMove = (ev) => {
+      if (decided) return;
+      if (pointerId != null && ev.pointerId != null && ev.pointerId !== pointerId) return;
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      decided = true;
+      cleanup();
+      // Vertical intent → let the page scroll; do not start a turntable drag.
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        return;
+      }
+      startDrag(ev.clientX);
+    };
+
+    window.addEventListener('pointermove', onDecideMove, { passive: true });
+    window.addEventListener('pointerup', onDecideUp);
+    window.addEventListener('pointercancel', onDecideUp);
   };
 
   return (
@@ -325,7 +361,6 @@ export default function BodyFigure({
           '--hx-zoom': zoom,
         }}
         onPointerDown={beginFromEvent}
-        onMouseDown={beginFromEvent}
       >
         <div className="hx-turntable__scene">
           <img

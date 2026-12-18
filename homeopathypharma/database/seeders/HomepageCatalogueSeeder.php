@@ -27,7 +27,7 @@ class HomepageCatalogueSeeder extends Seeder
                 'designation' => 'Founder',
                 'role_key' => 'founder',
                 'sort_order' => 1,
-                'biography' => 'Akash founded HOMEOPATHY PHARMA to make genuine homeopathic medicines and doctor guidance easy to access for every household — starting from Mira Road, Mumbai, and serving patients online across India.',
+                'biography' => 'Akash founded HOMEOPATHY PHARMA to make genuine homeopathic medicines and doctor guidance easy to access for every household across India.',
                 'link_url' => null,
             ],
             [

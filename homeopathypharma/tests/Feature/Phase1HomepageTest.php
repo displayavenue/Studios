@@ -22,12 +22,11 @@ class Phase1HomepageTest extends TestCase
         $response->assertSee('HOMEOPATHY PHARMA', false);
         $response->assertSee('Natural wellness. Expert guidance.', false);
         $response->assertSee('+91 8169 122333', false);
-        $response->assertSeeInOrder([
-            'Popular Homeopathic Medicines',
-            'Mark products as Popular in admin to show them here.',
-            'Super Saving Deals',
-            'Mark products as Super Saving in admin to show them here.',
-        ], false);
+        $response->assertSee('Popular Homeopathic Medicines', false);
+        $response->assertSee('Super Saving Deals', false);
+        $response->assertSee('View all', false);
+        $response->assertSee(route('shop.index', ['collection' => 'popular']), false);
+        $response->assertSee(route('shop.index', ['collection' => 'super-saving']), false);
         $response->assertDontSee('@gmail.com', false);
     }
 
@@ -38,6 +37,9 @@ class Phase1HomepageTest extends TestCase
         $response = $this->get('/contact');
 
         $response->assertOk();
+        $response->assertSee('Location:', false);
+        $response->assertSee('India', false);
+        $response->assertSee('Head Office:', false);
         $response->assertSee('Mira Road East', false);
         $response->assertSee('+91 8169 122333', false);
     }

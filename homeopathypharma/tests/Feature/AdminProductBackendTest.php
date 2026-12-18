@@ -131,11 +131,16 @@ class AdminProductBackendTest extends TestCase
         $this->assertTrue($product->fresh()->is_super_saving);
 
         $home = $this->get('/')->assertOk();
-        $home->assertSeeInOrder([
-            'Popular Homeopathic Medicines',
-            'Deal Product',
-            'Super Saving Deals',
-            'Deal Product',
-        ], false);
+        $home->assertSee('Popular Homeopathic Medicines', false)
+            ->assertSee('Super Saving Deals', false)
+            ->assertSee(route('shop.index', ['collection' => 'popular']), false)
+            ->assertSee(route('shop.index', ['collection' => 'super-saving']), false);
+
+        $this->get(route('shop.index', ['collection' => 'popular']))
+            ->assertOk()
+            ->assertSee('Deal Product', false);
+        $this->get(route('shop.index', ['collection' => 'super-saving']))
+            ->assertOk()
+            ->assertSee('Deal Product', false);
     }
 }
