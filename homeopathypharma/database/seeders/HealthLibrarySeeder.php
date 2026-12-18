@@ -61,7 +61,9 @@ class HealthLibrarySeeder extends Seeder
         }
 
         $spotlight = $this->spotlightArticles();
+        $spotlightTitles = [];
         foreach ($spotlight as $index => $item) {
+            $spotlightTitles[] = $item['title'];
             $this->upsertArticle($builder, $item, $categoryIds[$item['category']], featured: true, sort: $index + 1);
         }
 
@@ -72,6 +74,12 @@ class HealthLibrarySeeder extends Seeder
                 $this->upsertArticle($builder, $item, $categoryIds[$categorySlug], featured: false, sort: 100 + $index + 1);
             }
         }
+
+        // Keep only the curated View-all set marked featured (older demo posts stay published under topics).
+        Article::query()
+            ->where('is_featured', true)
+            ->whereNotIn('title', $spotlightTitles)
+            ->update(['is_featured' => false, 'show_on_homepage' => false]);
     }
 
     /**
