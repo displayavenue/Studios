@@ -144,6 +144,7 @@
                     </a>
                     <div class="hp-nav-panel" role="menu">
                         <a href="{{ route('understanding-homeopathy') }}">Understanding Homeopathy</a>
+                        <a href="{{ route('health-library.index') }}">Health Library</a>
                         <a href="{{ route('myths-vs-fact') }}">Myths vs Facts</a>
                         <a href="{{ route('faqs') }}">FAQ's</a>
                     </div>

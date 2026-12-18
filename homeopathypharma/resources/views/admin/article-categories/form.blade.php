@@ -8,6 +8,13 @@
 <label>Name <input name="name" value="{{ old('name', $category->name) }}" required></label>
 <label>Slug <input name="slug" value="{{ old('slug', $category->slug) }}"></label>
 <label>Description <textarea name="description">{{ old('description', $category->description) }}</textarea></label>
+<label>Icon key
+<select name="icon">
+@foreach(['heart'=>'Heart / wellness','users'=>'People / gender wellness','leaf'=>'Leaf / everyday','shield'=>'Shield / preventive'] as $k=>$label)
+<option value="{{ $k }}" @selected(old('icon', $category->icon ?? 'heart')===$k)>{{ $label }}</option>
+@endforeach
+</select>
+</label>
 <label>Status
 <select name="status">
 @foreach(['draft','published','archived'] as $s)

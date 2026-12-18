@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             HealthConditionSeeder::class,
             MythVsFactSeeder::class,
             FaqSeeder::class,
+            HealthLibrarySeeder::class,
         ]);
     }
 }

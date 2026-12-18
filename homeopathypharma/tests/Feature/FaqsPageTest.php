@@ -60,7 +60,7 @@ class FaqsPageTest extends TestCase
         $nav = $navMatch[1] ?? '';
 
         $this->assertMatchesRegularExpression(
-            '/Knowledge Centre[\s\S]*?Understanding Homeopathy[\s\S]*?Myths vs Facts[\s\S]*?FAQ\'s/i',
+            '/Knowledge Centre[\s\S]*?Understanding Homeopathy[\s\S]*?Health Library[\s\S]*?Myths vs Facts[\s\S]*?FAQ\'s/i',
             $nav
         );
         $this->assertStringContainsString(route('faqs'), $html);

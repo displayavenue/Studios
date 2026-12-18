@@ -60,10 +60,12 @@ class ArticleCategoryController extends Controller
             'name' => ['required', 'string', 'max:190'],
             'slug' => ['nullable', 'string', 'max:190'],
             'description' => ['nullable', 'string'],
+            'icon' => ['nullable', 'in:heart,users,leaf,shield'],
             'status' => ['required', 'in:draft,published,archived'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
         $data['slug'] = Str::slug(($data['slug'] ?? '') ?: $data['name']);
+        $data['icon'] = $data['icon'] ?? 'heart';
         $data['sort_order'] = $data['sort_order'] ?? 0;
 
         return $data;

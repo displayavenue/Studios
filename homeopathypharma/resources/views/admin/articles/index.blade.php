@@ -10,12 +10,13 @@
 </div>
 <div class="admin-card">
 <table class="admin-table">
-<thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Featured</th><th></th></tr></thead>
+<thead><tr><th>Title</th><th>Category</th><th>Read</th><th>Status</th><th>Featured</th><th></th></tr></thead>
 <tbody>
 @forelse ($articles as $article)
 <tr>
 <td>{{ $article->title }}</td>
 <td>{{ $article->category?->name ?: '—' }}</td>
+<td>{{ $article->readingTimeLabel() }}</td>
 <td><span class="badge">{{ $article->status }}</span></td>
 <td>{{ $article->is_featured ? 'Yes' : 'No' }}</td>
 <td class="admin-actions">
@@ -24,7 +25,7 @@
 </td>
 </tr>
 @empty
-<tr><td colspan="5">No articles yet.</td></tr>
+<tr><td colspan="6">No articles yet.</td></tr>
 @endforelse
 </tbody>
 </table>

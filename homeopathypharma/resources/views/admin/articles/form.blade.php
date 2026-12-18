@@ -22,8 +22,11 @@
 @endforeach
 </select>
 </label>
+<label>Topic label (card badge, e.g. Hormone Health) <input name="topic_label" value="{{ old('topic_label', $article->topic_label) }}" maxlength="120"></label>
 <label>Excerpt <textarea name="excerpt">{{ old('excerpt', $article->excerpt) }}</textarea></label>
 <label>Body <textarea name="body" rows="12">{{ old('body', $article->body) }}</textarea></label>
+<label>Reading time (minutes) <input type="number" min="1" max="30" name="reading_time_minutes" value="{{ old('reading_time_minutes', $article->reading_time_minutes) }}" placeholder="auto from body if blank"></label>
+<label>Sort order <input type="number" min="0" name="sort_order" value="{{ old('sort_order', $article->sort_order ?? 0) }}"></label>
 <label>Cover media
 <select name="cover_media_id" data-aspect="{{ 16/9 }}">
 <option value="">—</option>
@@ -41,10 +44,10 @@
 </select>
 </label>
 <label style="display:flex;gap:0.5rem;align-items:center;font-weight:500;">
-<input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $article->is_featured))> Featured
+<input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $article->is_featured))> Featured (View all / spotlight)
 </label>
 <label style="display:flex;gap:0.5rem;align-items:center;font-weight:500;">
-<input type="checkbox" name="show_on_homepage" value="1" @checked(old('show_on_homepage', $article->show_on_homepage))> Show on homepage
+<input type="checkbox" name="show_on_homepage" value="1" @checked(old('show_on_homepage', $article->show_on_homepage))> Show on homepage (unused — Health Library lives in Knowledge Centre)
 </label>
 <label>SEO title <input name="seo_title" value="{{ old('seo_title', $article->seo_title) }}"></label>
 <label>SEO description <textarea name="seo_description">{{ old('seo_description', $article->seo_description) }}</textarea></label>
