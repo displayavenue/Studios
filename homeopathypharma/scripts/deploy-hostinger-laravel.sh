@@ -24,7 +24,7 @@ mkdir -p "$LOCAL_BUNDLE"
 rsync -a \
   --exclude='.git' \
   --exclude='node_modules' \
-  --exclude='vendor' \
+  --exclude='/vendor' \
   --exclude='.env' \
   --exclude='database/*.sqlite' \
   --exclude='storage/logs/*' \
