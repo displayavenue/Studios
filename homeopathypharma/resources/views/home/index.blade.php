@@ -30,12 +30,16 @@
     @php($heroImageUrl = $hero->imageUrl('images/home/hero-personal-doctors-v3.jpg'))
     @php($heroTitle = $hero->title ?: 'A More Personal Approach to Healthcare.')
     @php($heroSubtitle = $hero->subtitle ?: 'Thoughtful consultations, quality-focused products and care centred around you.')
-    @php($heroEyebrow = $heroData['eyebrow'] ?? 'PRODUCT • CONSULTATION • CARE')
+    @php($heroEyebrow = $heroData['eyebrow'] ?? (str_contains($heroTitle, 'Approach to Healthcare') ? 'PRODUCT • CONSULTATION • CARE' : null))
+    @php($heroIsPersonal = str_contains($heroTitle, 'Approach to Healthcare'))
+    @php($heroLeadIsDefault = str_contains((string) $heroSubtitle, 'quality-focused'))
     <section class="hp-hero-banner hp-hero-banner--split" data-hp-hero aria-label="Homeopathy Pharma">
         <div class="hp-hero-banner__copy">
-            <p class="hp-hero-banner__eyebrow hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">{{ $heroEyebrow }}</p>
+            @if ($heroEyebrow)
+                <p class="hp-hero-banner__eyebrow hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">{{ $heroEyebrow }}</p>
+            @endif
             <h1 class="hp-hero-banner__title">
-                @if (str_contains($heroTitle, 'Approach to Healthcare'))
+                @if ($heroIsPersonal)
                     <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 110ms">A More Personal</span>
                     <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 220ms">Approach to Healthcare.</span>
                 @else
@@ -43,7 +47,7 @@
                 @endif
             </h1>
             <p class="hp-hero-banner__lead">
-                @if (str_contains($heroSubtitle, 'quality-focused'))
+                @if ($heroLeadIsDefault)
                     <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 330ms">Thoughtful consultations, quality-focused</span>
                     <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 440ms">products and care centred around you.</span>
                 @else
