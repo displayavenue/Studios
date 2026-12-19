@@ -27,52 +27,34 @@
     @php($footerTrustData = $footerTrust?->data() ?? [])
 
     @if ($hero)
-    {{-- Doctors-only crop — never show the old full banner that had baked-in copy --}}
-    @php($heroImageUrl = asset('images/home/hero-doctors-only.jpg').'?v=20261219-doctors-only-v2')
-    @php($heroTitle = $hero->title ?: 'A More Personal Approach to Healthcare.')
-    @php($heroSubtitle = $hero->subtitle ?: 'Thoughtful consultations, quality-focused products and care centred around you.')
-    <section class="hp-hero-banner hp-hero-banner--split" data-hp-hero aria-label="Homeopathy Pharma">
-        <div class="hp-hero-banner__copy">
-            <h1 class="hp-hero-banner__title">
-                @if (str_contains($heroTitle, 'Approach to Healthcare'))
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">A More Personal</span>
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 120ms">Approach to Healthcare.</span>
-                @else
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">{{ $heroTitle }}</span>
-                @endif
-            </h1>
-            @if ($heroSubtitle)
-                <p class="hp-hero-banner__lead">
-                    @if (str_contains($heroSubtitle, 'quality-focused'))
-                        <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 240ms">Thoughtful consultations, quality-focused</span>
-                        <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 360ms">products and care centred around you.</span>
-                    @else
-                        <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 240ms">{{ $heroSubtitle }}</span>
-                    @endif
-                </p>
-            @endif
-            <div class="hp-hero-banner__actions hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 480ms">
-                <a
-                    class="hp-btn hp-btn--primary"
-                    href="{{ $heroData['primary_cta_href'] ?? route('doctors.index') }}"
-                >{{ $heroData['primary_cta_label'] ?? 'Consult a Doctor' }} <span aria-hidden="true">→</span></a>
-                <a
-                    class="hp-btn hp-btn--ghost-light"
-                    href="{{ $heroData['secondary_cta_href'] ?? route('shop.index') }}"
-                >{{ $heroData['secondary_cta_label'] ?? 'Explore Remedies' }} <span aria-hidden="true">→</span></a>
-            </div>
+    @php($heroImageUrl = $hero->imageUrl('images/home/hero-personal-doctors-v3.jpg'))
+    <section class="hp-hero-banner hp-hero-banner--art" data-hp-hero aria-label="Homeopathy Pharma">
+        <img
+            class="hp-hero-banner__art"
+            src="{{ $heroImageUrl }}{{ empty($heroData['media_asset_id']) && !empty($heroData['image_version']) ? '?v='.$heroData['image_version'] : '' }}"
+            alt="{{ $heroData['image_alt'] ?? ($hero->title ?? 'Homeopathy Pharma') }}"
+            width="2000"
+            height="751"
+            decoding="async"
+            fetchpriority="high"
+        >
+        {{-- Cream covers lift away so the existing artwork text appears line by line; final look matches the original banner. --}}
+        <div class="hp-hero-banner__line-masks" aria-hidden="true">
+            <span class="hp-hero-banner__line-mask" data-hp-hero-line style="--hp-hero-delay: 0ms; --hp-mask-top: 17%; --hp-mask-height: 5%;"></span>
+            <span class="hp-hero-banner__line-mask" data-hp-hero-line style="--hp-hero-delay: 110ms; --hp-mask-top: 24%; --hp-mask-height: 10%;"></span>
+            <span class="hp-hero-banner__line-mask" data-hp-hero-line style="--hp-hero-delay: 220ms; --hp-mask-top: 34%; --hp-mask-height: 10%;"></span>
+            <span class="hp-hero-banner__line-mask" data-hp-hero-line style="--hp-hero-delay: 330ms; --hp-mask-top: 46%; --hp-mask-height: 11%;"></span>
+            <span class="hp-hero-banner__line-mask" data-hp-hero-line style="--hp-hero-delay: 440ms; --hp-mask-top: 68%; --hp-mask-height: 14%;"></span>
         </div>
-        <div class="hp-hero-banner__media">
-            <img
-                class="hp-hero-banner__art"
-                src="{{ $heroImageUrl }}"
-                alt="{{ $heroData['image_alt'] ?? 'Homeopathy Pharma doctors' }}"
-                width="840"
-                height="751"
-                decoding="async"
-                fetchpriority="high"
-            >
-        </div>
+        <h1 class="hp-sr-only">{{ $hero->title ?? 'A More Personal Approach to Healthcare.' }}</h1>
+        <a
+            class="hp-hero-banner__hit hp-hero-banner__hit--consult"
+            href="{{ $heroData['primary_cta_href'] ?? route('doctors.index') }}"
+        >{{ $heroData['primary_cta_label'] ?? 'Consult a Doctor' }}</a>
+        <a
+            class="hp-hero-banner__hit hp-hero-banner__hit--shop"
+            href="{{ $heroData['secondary_cta_href'] ?? route('shop.index') }}"
+        >{{ $heroData['secondary_cta_label'] ?? 'Explore Remedies' }}</a>
     </section>
     @endif
 
@@ -611,7 +593,7 @@
     document.querySelectorAll(selector).forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  // Hero text: line-by-line on load / enter / scroll into view
+  // Hero: lift cream masks so artwork text appears line by line (design unchanged)
   var hero = document.querySelector('[data-hp-hero]');
   if (hero) {
     var heroLines = hero.querySelectorAll('[data-hp-hero-line]');
@@ -626,7 +608,7 @@
           heroLines.forEach(function (line) { line.classList.add('is-in'); });
           heroObserver.unobserve(hero);
         });
-      }, { threshold: 0.2, rootMargin: '0px 0px -4% 0px' });
+      }, { threshold: 0.18, rootMargin: '0px 0px -4% 0px' });
       heroObserver.observe(hero);
     }
   }

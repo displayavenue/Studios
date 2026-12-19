@@ -23,13 +23,13 @@ class HomepageScrollRevealTest extends TestCase
         $this->assertStringContainsString('data-hp-reveal', $html);
         $this->assertStringContainsString('data-hp-hero', $html);
         $this->assertStringContainsString('data-hp-hero-line', $html);
-        $this->assertStringContainsString('hero-doctors-only', $html);
-        $this->assertStringContainsString('A More Personal', $html);
-        $this->assertStringContainsString('Approach to Healthcare.', $html);
-        $this->assertStringNotContainsString('PRODUCT • CONSULTATION • CARE', $html);
+        $this->assertStringContainsString('hp-hero-banner--art', $html);
+        $this->assertStringContainsString('hp-hero-banner__line-mask', $html);
+        $this->assertStringContainsString('hp-hero-banner__hit', $html);
+        $this->assertStringContainsString('hero-personal-doctors', $html);
+        $this->assertStringNotContainsString('hp-hero-banner--split', $html);
         $this->assertMatchesRegularExpression('/hp-collection-card[^>]*data-hp-reveal/', $html);
         $this->assertMatchesRegularExpression('/hp-testimonial-card[^>]*data-hp-reveal/', $html);
         $this->assertStringContainsString('IntersectionObserver', $html);
-        $this->assertStringNotContainsString('hp-hero-banner__hit', $html);
     }
 }
