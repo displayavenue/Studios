@@ -621,7 +621,7 @@ body {
   height: 9%;
 }
 
-/* Soft covers lift off so baked artwork text appears line by line; end state = original banner */
+/* Soft covers wipe upward so baked artwork text appears line by line; end state = original banner */
 .hp-hero-banner__line-masks {
   position: absolute;
   inset: 0;
@@ -632,28 +632,30 @@ body {
 .hp-hero-banner__line-mask {
   position: absolute;
   left: 0;
-  width: 48%;
+  width: min(48%, 34rem);
   top: var(--hp-mask-top, 0);
   height: var(--hp-mask-height, 8%);
-  background: #f3efe6;
+  background: linear-gradient(90deg, #f3efe6 0%, #f3efe6 82%, rgba(243, 239, 230, 0));
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scaleY(1);
+  transform-origin: center top;
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 1.15s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 1.15s cubic-bezier(0.33, 1, 0.68, 1);
   transition-delay: var(--hp-hero-delay, 0ms);
   will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 
 .hp-hero-banner.is-in .hp-hero-banner__line-mask,
 .hp-hero-banner__line-mask.is-in {
   opacity: 0;
-  transform: translateY(-0.45rem);
+  transform: translate3d(0, -0.55rem, 0) scaleY(0.12);
 }
 
 @media (max-width: 720px) {
   .hp-hero-banner__line-mask {
-    width: 58%;
+    width: 62%;
   }
 }
 
@@ -879,13 +881,22 @@ body {
 }
 
 .hp-trust-strip__icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
   border-radius: 999px;
   background: var(--hp-mint);
-  border: 2px solid var(--hp-primary);
+  border: 1.5px solid var(--hp-primary);
   flex-shrink: 0;
-  margin-top: 0.15rem;
+  margin-top: 0.05rem;
+  color: var(--hp-primary);
+}
+
+.hp-trust-strip__icon svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
 }
 
 .hp-trust-strip__item strong {
@@ -1036,30 +1047,27 @@ body {
   box-shadow: 0 12px 28px rgba(11, 81, 67, 0.1);
 }
 
-/* Homepage scroll pop-up (hero, popular/deals, testimonials only) */
+/* Homepage scroll pop-up (trust, brands, collections, testimonials) */
 .hp-reveal {
   opacity: 0;
-  transform: translateY(1.85rem) scale(0.975);
-  filter: blur(0.4px);
+  transform: translate3d(0, 1.1rem, 0);
   transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.2s ease;
+  transition-delay: calc(var(--hp-reveal-delay, 0) * 1ms);
   will-change: opacity, transform;
 }
 
 .hp-reveal.is-in {
   opacity: 1;
-  transform: none;
-  filter: none;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hp-reveal {
     opacity: 1;
     transform: none;
-    filter: none;
     transition: none;
   }
 }

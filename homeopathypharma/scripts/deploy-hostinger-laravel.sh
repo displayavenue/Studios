@@ -115,7 +115,7 @@ echo "==> Remote backup of public_html"
 echo "==> Ensure remote laravel directory"
 "${SSH[@]}" "mkdir -p ~/$REMOTE_BASE/laravel"
 
-echo "==> Upload application (rsync; preserve remote SQLite catalogue DB)"
+echo "==> Upload application (rsync; preserve remote SQLite catalogue DB + media)"
 rsync -az --delete \
   -e "$RSYNC_RSH" \
   --exclude='.git' \
@@ -123,6 +123,8 @@ rsync -az --delete \
   --exclude='database/database.sqlite-journal' \
   --exclude='database/database.sqlite-wal' \
   --exclude='database/database.sqlite-shm' \
+  --exclude='public/uploads' \
+  --exclude='storage/app/public' \
   "$LOCAL_BUNDLE/" "$HOST:~/$REMOTE_BASE/laravel/"
 
 echo "==> Remote install, migrate, wire document root"
@@ -175,13 +177,18 @@ fi
 mkdir -p "$PUB"
 # Copy public assets (rsync tolerates existing dirs better than cp -a on Hostinger)
 rsync -a --delete \
-  --exclude='uploads/media/imports' \
+  --exclude='uploads' \
   --exclude='storage' \
   "$APP/public/" "$PUB/" || true
-# Keep imported media available under the web root when present in laravel/public
-if [ -d "$APP/public/uploads/media/imports" ]; then
-  mkdir -p "$PUB/uploads/media"
-  rsync -a "$APP/public/uploads/media/imports/" "$PUB/uploads/media/imports/" || true
+# Restore uploaded media from the previous document root (deploys must not wipe catalogue images)
+if [ -d "$KEEP_BACKUP/uploads" ]; then
+  mkdir -p "$PUB/uploads"
+  rsync -a "$KEEP_BACKUP/uploads/" "$PUB/uploads/" || true
+fi
+# Prefer fresh copies from laravel/public/uploads when present (newer imports, etc.)
+if [ -d "$APP/public/uploads" ]; then
+  mkdir -p "$PUB/uploads"
+  rsync -a "$APP/public/uploads/" "$PUB/uploads/" || true
 fi
 
 # Point index.php at sibling laravel app (must run after asset sync)
@@ -208,11 +215,19 @@ PHP
 rm -f "$PUB/storage"
 ln -s "$APP/storage/app/public" "$PUB/storage" || true
 
-# Harden permissions
+# Harden permissions (keep storage/app/public world-readable for the public_html/storage symlink)
 chmod -R u+rwX,go-rwx "$APP/storage" "$APP/bootstrap/cache" "$APP/database" || true
+chmod -R u+rwX,go+rX "$APP/storage/app/public" || true
+# Parent dirs must be executable so the web server can traverse into the public disk
+chmod go+x "$APP/storage" "$APP/storage/app" 2>/dev/null || true
 chmod 600 "$APP/.env" || true
 find "$PUB" -type d -exec chmod 755 {} +
 find "$PUB" -type f -exec chmod 644 {} +
+# Uploads must stay web-readable
+if [ -d "$PUB/uploads" ]; then
+  find "$PUB/uploads" -type d -exec chmod 755 {} +
+  find "$PUB/uploads" -type f -exec chmod 644 {} +
+fi
 
 # Quick local PHP smoke via artisan
 php artisan about | head -40

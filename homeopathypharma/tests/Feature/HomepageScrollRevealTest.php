@@ -30,6 +30,11 @@ class HomepageScrollRevealTest extends TestCase
         $this->assertStringNotContainsString('hp-hero-banner--split', $html);
         $this->assertMatchesRegularExpression('/hp-collection-card[^>]*data-hp-reveal/', $html);
         $this->assertMatchesRegularExpression('/hp-testimonial-card[^>]*data-hp-reveal/', $html);
+        $this->assertMatchesRegularExpression('/hp-trust-strip__item[^>]*data-hp-reveal/', $html);
+        $this->assertStringContainsString('id="trusted-brands"', $html);
+        $this->assertMatchesRegularExpression('/id="trusted-brands"[\s\S]*?hp-section-head[^>]*data-hp-reveal/', $html);
+        $this->assertMatchesRegularExpression('/hp-trust-strip__icon[^>]*>[\s\S]*?<svg/', $html);
         $this->assertStringContainsString('IntersectionObserver', $html);
+        $this->assertStringContainsString('requestAnimationFrame', $html);
     }
 }
