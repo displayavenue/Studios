@@ -27,34 +27,31 @@
     @php($footerTrustData = $footerTrust?->data() ?? [])
 
     @if ($hero)
-    @php($heroImageUrl = $hero->imageUrl('images/home/hero-personal-doctors-v3.jpg'))
+    {{-- Doctors-only crop — never show the old full banner that had baked-in copy --}}
+    @php($heroImageUrl = asset('images/home/hero-doctors-only.jpg').'?v=20261219-doctors-only')
     @php($heroTitle = $hero->title ?: 'A More Personal Approach to Healthcare.')
     @php($heroSubtitle = $hero->subtitle ?: 'Thoughtful consultations, quality-focused products and care centred around you.')
-    @php($heroEyebrow = $heroData['eyebrow'] ?? (str_contains($heroTitle, 'Approach to Healthcare') ? 'PRODUCT • CONSULTATION • CARE' : null))
-    @php($heroIsPersonal = str_contains($heroTitle, 'Approach to Healthcare'))
-    @php($heroLeadIsDefault = str_contains((string) $heroSubtitle, 'quality-focused'))
     <section class="hp-hero-banner hp-hero-banner--split" data-hp-hero aria-label="Homeopathy Pharma">
         <div class="hp-hero-banner__copy">
-            @if ($heroEyebrow)
-                <p class="hp-hero-banner__eyebrow hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">{{ $heroEyebrow }}</p>
-            @endif
             <h1 class="hp-hero-banner__title">
-                @if ($heroIsPersonal)
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 110ms">A More Personal</span>
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 220ms">Approach to Healthcare.</span>
+                @if (str_contains($heroTitle, 'Approach to Healthcare'))
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">A More Personal</span>
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 120ms">Approach to Healthcare.</span>
                 @else
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 110ms">{{ $heroTitle }}</span>
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">{{ $heroTitle }}</span>
                 @endif
             </h1>
-            <p class="hp-hero-banner__lead">
-                @if ($heroLeadIsDefault)
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 330ms">Thoughtful consultations, quality-focused</span>
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 440ms">products and care centred around you.</span>
-                @else
-                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 330ms">{{ $heroSubtitle }}</span>
-                @endif
-            </p>
-            <div class="hp-hero-banner__actions hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 550ms">
+            @if ($heroSubtitle)
+                <p class="hp-hero-banner__lead">
+                    @if (str_contains($heroSubtitle, 'quality-focused'))
+                        <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 240ms">Thoughtful consultations, quality-focused</span>
+                        <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 360ms">products and care centred around you.</span>
+                    @else
+                        <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 240ms">{{ $heroSubtitle }}</span>
+                    @endif
+                </p>
+            @endif
+            <div class="hp-hero-banner__actions hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 480ms">
                 <a
                     class="hp-btn hp-btn--primary"
                     href="{{ $heroData['primary_cta_href'] ?? route('doctors.index') }}"
@@ -69,8 +66,8 @@
             <img
                 class="hp-hero-banner__art"
                 src="{{ $heroImageUrl }}{{ empty($heroData['media_asset_id']) && !empty($heroData['image_version']) ? '?v='.$heroData['image_version'] : '' }}"
-                alt="{{ $heroData['image_alt'] ?? ($hero->title ?? 'Homeopathy Pharma') }}"
-                width="2000"
+                alt="{{ $heroData['image_alt'] ?? 'Homeopathy Pharma doctors' }}"
+                width="1040"
                 height="751"
                 decoding="async"
                 fetchpriority="high"

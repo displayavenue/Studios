@@ -648,8 +648,7 @@ body {
   height: 100%;
   margin: 0;
   object-fit: cover;
-  /* Prefer the doctor portrait side of the legacy full banner */
-  object-position: 78% center;
+  object-position: center center;
 }
 
 /* Line-by-line hero text pop */
@@ -683,7 +682,7 @@ body {
   .hp-hero-banner__art {
     aspect-ratio: 16 / 10;
     height: auto;
-    object-position: 70% center;
+    object-position: center center;
   }
 
   .hp-hero-banner__copy {
