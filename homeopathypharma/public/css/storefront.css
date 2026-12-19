@@ -558,7 +558,7 @@ body {
   .hp-header-actions__rule { display: none; }
 }
 
-/* Hero — same artwork composition on every device (no crop shift) */
+/* Hero — HTML copy (line reveals) + photo */
 .hp-hero-banner {
   position: relative;
   isolation: isolate;
@@ -566,59 +566,129 @@ body {
   color: var(--hp-deep);
   background: #f3efe6;
   border-bottom: 0;
-  min-height: 0;
-  display: block;
   width: 100%;
   border-radius: 0;
 }
 
-.hp-hero-banner--art {
-  padding: 0;
-  line-height: 0;
+.hp-hero-banner--split {
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.92fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  min-height: clamp(22rem, 52vw, 34rem);
+}
+
+.hp-hero-banner__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.05rem;
+  padding: clamp(1.75rem, 4.5vw, 3.5rem) clamp(1.25rem, 4vw, 3.25rem);
+  background:
+    linear-gradient(90deg, #f6f1e8 0%, #f3efe6 72%, rgba(243, 239, 230, 0.92) 100%);
+}
+
+.hp-hero-banner__eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1e4d32;
+}
+
+.hp-hero-banner__title {
+  margin: 0;
+  font-family: var(--hp-serif);
+  font-weight: 700;
+  font-size: clamp(2.05rem, 4.6vw, 3.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #163828;
+}
+
+.hp-hero-banner__title .hp-hero-line {
+  display: block;
+}
+
+.hp-hero-banner__lead {
+  margin: 0;
+  max-width: 28rem;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.45;
+  color: #244536;
+}
+
+.hp-hero-banner__lead .hp-hero-line {
+  display: block;
+}
+
+.hp-hero-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.hp-hero-banner__actions .hp-btn {
+  border-radius: 999px;
+  padding-inline: 1.25rem;
+}
+
+.hp-hero-banner__media {
+  position: relative;
+  min-height: 100%;
+  background: #ebe4d8;
 }
 
 .hp-hero-banner__art {
   display: block;
   width: 100%;
-  max-width: 100%;
-  height: auto;
+  height: 100%;
   margin: 0;
-  object-fit: unset;
-  object-position: unset;
-  /* Keep intrinsic 2000×751 ratio so phone/tablet/desktop show the same frame */
-  aspect-ratio: 2000 / 751;
+  object-fit: cover;
+  /* Prefer the doctor portrait side of the legacy full banner */
+  object-position: 78% center;
 }
 
-.hp-hero-banner__hit {
-  position: absolute;
-  z-index: 3;
-  /* Invisible hit targets over the artwork CTAs — same % on all breakpoints */
-  color: transparent;
-  font-size: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 999px;
-  text-decoration: none;
+/* Line-by-line hero text pop */
+.hp-hero-line {
+  opacity: 0;
+  transform: translateY(0.9rem);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--hp-hero-delay, 0ms);
+  will-change: opacity, transform;
 }
 
-.hp-hero-banner__hit:focus-visible {
-  outline: 3px solid var(--hp-primary);
-  outline-offset: 3px;
-  color: transparent;
+.hp-hero-banner.is-in .hp-hero-line,
+.hp-hero-line.is-in {
+  opacity: 1;
+  transform: none;
 }
 
-.hp-hero-banner__hit--consult {
-  left: 5.2%;
-  top: 71.5%;
-  width: 17.8%;
-  height: 9%;
-}
+@media (max-width: 860px) {
+  .hp-hero-banner--split {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
 
-.hp-hero-banner__hit--shop {
-  left: 24.5%;
-  top: 71.5%;
-  width: 19.2%;
-  height: 9%;
+  .hp-hero-banner__media {
+    min-height: 16rem;
+    order: -1;
+  }
+
+  .hp-hero-banner__art {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    object-position: 70% center;
+  }
+
+  .hp-hero-banner__copy {
+    padding: 1.5rem 1.15rem 1.85rem;
+  }
 }
 
 .hp-btn--ghost-light {
@@ -1011,20 +1081,9 @@ body {
   filter: none;
 }
 
-/* Hero stays paint-visible for LCP; soft settle on enter */
-.hp-hero-banner.hp-reveal {
-  opacity: 1;
-  filter: none;
-  transform: translateY(1.1rem) scale(0.992);
-}
-
-.hp-hero-banner.hp-reveal.is-in {
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hp-reveal,
-  .hp-hero-banner.hp-reveal {
+  .hp-hero-line {
     opacity: 1;
     transform: none;
     filter: none;

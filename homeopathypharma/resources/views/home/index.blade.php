@@ -28,25 +28,50 @@
 
     @if ($hero)
     @php($heroImageUrl = $hero->imageUrl('images/home/hero-personal-doctors-v3.jpg'))
-    <section class="hp-hero-banner hp-hero-banner--art hp-reveal" data-hp-reveal aria-label="Homeopathy Pharma">
-        <img
-            class="hp-hero-banner__art"
-            src="{{ $heroImageUrl }}{{ empty($heroData['media_asset_id']) && !empty($heroData['image_version']) ? '?v='.$heroData['image_version'] : '' }}"
-            alt="{{ $heroData['image_alt'] ?? ($hero->title ?? 'Homeopathy Pharma') }}"
-            width="2000"
-            height="751"
-            decoding="async"
-            fetchpriority="high"
-        >
-        <h1 class="hp-sr-only">{{ $hero->title ?? 'A More Personal Approach to Healthcare.' }}</h1>
-        <a
-            class="hp-hero-banner__hit hp-hero-banner__hit--consult"
-            href="{{ $heroData['primary_cta_href'] ?? route('doctors.index') }}"
-        >{{ $heroData['primary_cta_label'] ?? 'Consult a Doctor' }}</a>
-        <a
-            class="hp-hero-banner__hit hp-hero-banner__hit--shop"
-            href="{{ $heroData['secondary_cta_href'] ?? route('shop.index') }}"
-        >{{ $heroData['secondary_cta_label'] ?? 'Explore Remedies' }}</a>
+    @php($heroTitle = $hero->title ?: 'A More Personal Approach to Healthcare.')
+    @php($heroSubtitle = $hero->subtitle ?: 'Thoughtful consultations, quality-focused products and care centred around you.')
+    @php($heroEyebrow = $heroData['eyebrow'] ?? 'PRODUCT • CONSULTATION • CARE')
+    <section class="hp-hero-banner hp-hero-banner--split" data-hp-hero aria-label="Homeopathy Pharma">
+        <div class="hp-hero-banner__copy">
+            <p class="hp-hero-banner__eyebrow hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 0ms">{{ $heroEyebrow }}</p>
+            <h1 class="hp-hero-banner__title">
+                @if (str_contains($heroTitle, 'Approach to Healthcare'))
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 110ms">A More Personal</span>
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 220ms">Approach to Healthcare.</span>
+                @else
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 110ms">{{ $heroTitle }}</span>
+                @endif
+            </h1>
+            <p class="hp-hero-banner__lead">
+                @if (str_contains($heroSubtitle, 'quality-focused'))
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 330ms">Thoughtful consultations, quality-focused</span>
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 440ms">products and care centred around you.</span>
+                @else
+                    <span class="hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 330ms">{{ $heroSubtitle }}</span>
+                @endif
+            </p>
+            <div class="hp-hero-banner__actions hp-hero-line" data-hp-hero-line style="--hp-hero-delay: 550ms">
+                <a
+                    class="hp-btn hp-btn--primary"
+                    href="{{ $heroData['primary_cta_href'] ?? route('doctors.index') }}"
+                >{{ $heroData['primary_cta_label'] ?? 'Consult a Doctor' }} <span aria-hidden="true">→</span></a>
+                <a
+                    class="hp-btn hp-btn--ghost-light"
+                    href="{{ $heroData['secondary_cta_href'] ?? route('shop.index') }}"
+                >{{ $heroData['secondary_cta_label'] ?? 'Explore Remedies' }} <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="hp-hero-banner__media">
+            <img
+                class="hp-hero-banner__art"
+                src="{{ $heroImageUrl }}{{ empty($heroData['media_asset_id']) && !empty($heroData['image_version']) ? '?v='.$heroData['image_version'] : '' }}"
+                alt="{{ $heroData['image_alt'] ?? ($hero->title ?? 'Homeopathy Pharma') }}"
+                width="2000"
+                height="751"
+                decoding="async"
+                fetchpriority="high"
+            >
+        </div>
     </section>
     @endif
 
@@ -579,12 +604,38 @@
 @push('scripts')
 <script>
 (function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function revealAll(selector) {
+    document.querySelectorAll(selector).forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  // Hero text: line-by-line on load / enter / scroll into view
+  var hero = document.querySelector('[data-hp-hero]');
+  if (hero) {
+    var heroLines = hero.querySelectorAll('[data-hp-hero-line]');
+    if (reduce || !('IntersectionObserver' in window)) {
+      hero.classList.add('is-in');
+      revealAll('[data-hp-hero-line]');
+    } else {
+      var heroObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          hero.classList.add('is-in');
+          heroLines.forEach(function (line) { line.classList.add('is-in'); });
+          heroObserver.unobserve(hero);
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -4% 0px' });
+      heroObserver.observe(hero);
+    }
+  }
+
+  // Other homepage pop-ups (collections + testimonials)
   var nodes = document.querySelectorAll('[data-hp-reveal]');
   if (!nodes.length) return;
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {
-    nodes.forEach(function (el) { el.classList.add('is-in'); });
+    revealAll('[data-hp-reveal]');
     return;
   }
 
