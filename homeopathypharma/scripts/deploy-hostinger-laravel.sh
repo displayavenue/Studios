@@ -24,7 +24,7 @@ mkdir -p "$LOCAL_BUNDLE"
 rsync -a \
   --exclude='.git' \
   --exclude='node_modules' \
-  --exclude='vendor' \
+  --exclude='/vendor' \
   --exclude='.env' \
   --exclude='database/*.sqlite' \
   --exclude='storage/logs/*' \
@@ -49,7 +49,8 @@ touch "$LOCAL_BUNDLE/storage/logs/.gitkeep"
 touch "$LOCAL_BUNDLE/database/database.sqlite"
 
 APP_KEY="base64:$(openssl rand -base64 32)"
-ADMIN_PASS="$(openssl rand -base64 18 | tr -d '/+=' | head -c 20)Aa1!"
+# Prefer ADMIN_PASSWORD from the environment; default stays short and stable for Hostinger.
+ADMIN_PASS="${ADMIN_PASSWORD:-HpAdmin26}"
 ADMIN_EMAIL="${ADMIN_EMAIL:-admin@homeopathypharma.com}"
 printf '%s\n' "$ADMIN_PASS" > "$ADMIN_PASS_FILE"
 chmod 600 "$ADMIN_PASS_FILE"
@@ -151,6 +152,9 @@ php artisan db:seed --class=SiteSettingsSeeder --force
 php artisan db:seed --class=HomepageSectionSeeder --force
 php artisan db:seed --class=PolicyPageSeeder --force
 php artisan db:seed --class=AdminUserSeeder --force
+php artisan db:seed --class=HomepageContentSeeder --force || true
+php artisan db:seed --class=ReviewDoctorsSeeder --force || true
+php artisan db:seed --class=CustomerReviewsFromTestimonialsSeeder --force || true
 # Hostinger often disables exec(); create the public storage link manually.
 rm -f "$APP/public/storage"
 ln -s "$APP/storage/app/public" "$APP/public/storage" || true

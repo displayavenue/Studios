@@ -22,6 +22,8 @@ class DatabaseSeeder extends Seeder
             MythVsFactSeeder::class,
             FaqSeeder::class,
             HealthLibrarySeeder::class,
+            ReviewDoctorsSeeder::class,
+            CustomerReviewsFromTestimonialsSeeder::class,
         ]);
     }
 }

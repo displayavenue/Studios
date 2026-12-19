@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CustomerReview;
 use App\Models\DoctorProfile;
 use App\Services\AppointmentBookingService;
 use App\Services\SiteSettings;
@@ -56,12 +57,21 @@ class DoctorController extends Controller
         $mode = (string) $request->query('mode', ($doctor->consultation_modes[0] ?? 'online'));
         $slots = $booking->availableSlots($doctor, $date, $mode);
 
+        $patientExperiences = CustomerReview::query()
+            ->published()
+            ->where('doctor_profile_id', $doctor->id)
+            ->where('category', CustomerReview::CATEGORY_CONSULTATION)
+            ->latest('published_at')
+            ->limit(12)
+            ->get();
+
         return view('pages.doctor-show', [
             'settings' => $settings,
             'doctor' => $doctor,
             'date' => $date->toDateString(),
             'mode' => $mode,
             'slots' => $slots,
+            'patientExperiences' => $patientExperiences,
         ]);
     }
 }

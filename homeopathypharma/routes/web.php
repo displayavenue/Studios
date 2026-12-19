@@ -15,15 +15,16 @@ use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\ChatController as AdminChatController;
 use App\Http\Controllers\Admin\ConsultationRequestController as AdminConsultationRequestController;
 use App\Http\Controllers\Admin\ContentPageController as AdminContentPageController;
+use App\Http\Controllers\Admin\CustomerReviewController as AdminCustomerReviewController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DoctorController as AdminDoctorController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\GalleryItemController as AdminGalleryItemController;
 use App\Http\Controllers\Admin\HealthConditionController as AdminHealthConditionController;
 use App\Http\Controllers\Admin\HealthExplorerController as AdminHealthExplorerController;
 use App\Http\Controllers\Admin\HomepageSectionController as AdminHomepageSectionController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
-use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\MythVsFactController as AdminMythVsFactController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PolicyPageController as AdminPolicyPageController;
@@ -45,19 +46,20 @@ use App\Http\Controllers\ConsultController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContentPageController;
 use App\Http\Controllers\DoctorController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HealthConditionController;
 use App\Http\Controllers\HealthExplorerController;
 use App\Http\Controllers\HealthLibraryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MythsAndFactsController;
-use App\Http\Controllers\FaqController;
-use App\Http\Controllers\UnderstandingHomeopathyController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\PolicyController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\UnderstandingHomeopathyController;
 use App\Models\Appointment;
 use Illuminate\Support\Facades\Route;
 
@@ -94,6 +96,19 @@ Route::get('/appointments/{appointment}/confirmation', [AppointmentController::c
 
 Route::get('/health-library', [HealthLibraryController::class, 'index'])->name('health-library.index');
 Route::get('/health-library/{slug}', [HealthLibraryController::class, 'show'])->name('health-library.show');
+Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews.index');
+Route::post('/reviews', [ReviewController::class, 'store'])
+    ->middleware('throttle:20,1')
+    ->name('reviews.store');
+
+/** Shareable patient review form — no site header/nav/footer (standalone only). */
+Route::get('/leave-review', [ReviewController::class, 'share'])->name('reviews.share');
+Route::get('/leave-review/doctor/{doctorSlug}', [ReviewController::class, 'share'])
+    ->name('reviews.share.doctor');
+Route::post('/leave-review', [ReviewController::class, 'storeShare'])
+    ->middleware('throttle:20,1')
+    ->name('reviews.share.store');
+
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/gallery', GalleryController::class)->name('gallery');
 
@@ -223,6 +238,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('articles', AdminArticleController::class)->except(['show']);
         Route::resource('article-categories', AdminArticleCategoryController::class)->except(['show']);
         Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
+        Route::get('reviews', [AdminCustomerReviewController::class, 'index'])->name('reviews.index');
+        Route::get('reviews/{review}', [AdminCustomerReviewController::class, 'show'])->name('reviews.show');
+        Route::post('reviews/{review}/approve', [AdminCustomerReviewController::class, 'approve'])->name('reviews.approve');
+        Route::post('reviews/{review}/reject', [AdminCustomerReviewController::class, 'reject'])->name('reviews.reject');
+        Route::delete('reviews/{review}', [AdminCustomerReviewController::class, 'destroy'])->name('reviews.destroy');
         Route::resource('gallery', AdminGalleryItemController::class)->except(['show']);
         Route::post('gallery/sync-instagram', [AdminGalleryItemController::class, 'syncInstagram'])->name('gallery.sync-instagram');
         Route::get('policies', [AdminPolicyPageController::class, 'index'])->name('policies.index');
