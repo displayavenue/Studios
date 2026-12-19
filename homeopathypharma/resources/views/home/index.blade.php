@@ -28,7 +28,7 @@
 
     @if ($hero)
     @php($heroImageUrl = $hero->imageUrl('images/home/hero-personal-doctors-v3.jpg'))
-    <section class="hp-hero-banner hp-hero-banner--art" aria-label="Homeopathy Pharma">
+    <section class="hp-hero-banner hp-hero-banner--art hp-reveal" data-hp-reveal aria-label="Homeopathy Pharma">
         <img
             class="hp-hero-banner__art"
             src="{{ $heroImageUrl }}{{ empty($heroData['media_asset_id']) && !empty($heroData['image_version']) ? '?v='.$heroData['image_version'] : '' }}"
@@ -207,7 +207,7 @@
         <div class="hp-container">
             <div class="hp-collection-cards">
                 @if ($featured)
-                <a class="hp-collection-card" href="{{ route('shop.index', ['collection' => 'popular']) }}">
+                <a class="hp-collection-card hp-reveal" data-hp-reveal data-hp-reveal-delay="0" href="{{ route('shop.index', ['collection' => 'popular']) }}">
                     <span class="hp-collection-card__art" aria-hidden="true">
                         <svg viewBox="0 0 160 160" width="140" height="140" fill="none">
                             <circle cx="80" cy="80" r="70" fill="#eef6f2"/>
@@ -230,7 +230,7 @@
                 @endif
 
                 @if ($deals)
-                <a class="hp-collection-card" href="{{ route('shop.index', ['collection' => 'super-saving']) }}">
+                <a class="hp-collection-card hp-reveal" data-hp-reveal data-hp-reveal-delay="120" href="{{ route('shop.index', ['collection' => 'super-saving']) }}">
                     <span class="hp-collection-card__art" aria-hidden="true">
                         <svg viewBox="0 0 160 160" width="140" height="140" fill="none">
                             <circle cx="80" cy="80" r="70" fill="#eef6f2"/>
@@ -520,7 +520,7 @@
     @if ($testimonials)
     <section class="hp-section hp-section--soft" id="testimonials">
         <div class="hp-container">
-            <div class="hp-section-head">
+            <div class="hp-section-head hp-reveal" data-hp-reveal>
                 <h2>{{ $testimonials->title ?? 'What Our Customers Say' }}</h2>
                 <p>{{ $testimonials->subtitle ?? ('Real words from people who booked through '.$settings->brandName().'.') }}</p>
             </div>
@@ -529,7 +529,7 @@
             @else
                 <div class="hp-testimonial-row">
                     @foreach ($homepageTestimonials as $item)
-                        <blockquote class="hp-testimonial-card">
+                        <blockquote class="hp-testimonial-card hp-reveal" data-hp-reveal data-hp-reveal-delay="{{ $loop->index * 110 }}">
                             <div class="hp-stars" aria-label="{{ $item->rating ?? 5 }} star rating">★★★★★</div>
                             <p>“{{ $item->quote }}”</p>
                             <footer>
@@ -575,3 +575,34 @@
 
     @include('components.homepage-chat')
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+  var nodes = document.querySelectorAll('[data-hp-reveal]');
+  if (!nodes.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var delay = parseInt(el.getAttribute('data-hp-reveal-delay') || '0', 10);
+      if (delay > 0) {
+        window.setTimeout(function () { el.classList.add('is-in'); }, delay);
+      } else {
+        el.classList.add('is-in');
+      }
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
+
+  nodes.forEach(function (el) { observer.observe(el); });
+})();
+</script>
+@endpush

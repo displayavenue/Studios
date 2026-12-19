@@ -986,9 +986,50 @@ body {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.hp-collection-card:hover {
+.hp-collection-card:hover,
+.hp-collection-card.hp-reveal.is-in:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(11, 81, 67, 0.1);
+}
+
+/* Homepage scroll pop-up (hero, popular/deals, testimonials only) */
+.hp-reveal {
+  opacity: 0;
+  transform: translateY(1.85rem) scale(0.975);
+  filter: blur(0.4px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease;
+  will-change: opacity, transform;
+}
+
+.hp-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Hero stays paint-visible for LCP; soft settle on enter */
+.hp-hero-banner.hp-reveal {
+  opacity: 1;
+  filter: none;
+  transform: translateY(1.1rem) scale(0.992);
+}
+
+.hp-hero-banner.hp-reveal.is-in {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-reveal,
+  .hp-hero-banner.hp-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
 }
 
 .hp-collection-card__art {
