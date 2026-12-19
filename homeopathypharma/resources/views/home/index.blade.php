@@ -28,7 +28,7 @@
 
     @if ($hero)
     {{-- Doctors-only crop — never show the old full banner that had baked-in copy --}}
-    @php($heroImageUrl = asset('images/home/hero-doctors-only.jpg').'?v=20261219-doctors-only')
+    @php($heroImageUrl = asset('images/home/hero-doctors-only.jpg').'?v=20261219-doctors-only-v2')
     @php($heroTitle = $hero->title ?: 'A More Personal Approach to Healthcare.')
     @php($heroSubtitle = $hero->subtitle ?: 'Thoughtful consultations, quality-focused products and care centred around you.')
     <section class="hp-hero-banner hp-hero-banner--split" data-hp-hero aria-label="Homeopathy Pharma">
@@ -65,9 +65,9 @@
         <div class="hp-hero-banner__media">
             <img
                 class="hp-hero-banner__art"
-                src="{{ $heroImageUrl }}{{ empty($heroData['media_asset_id']) && !empty($heroData['image_version']) ? '?v='.$heroData['image_version'] : '' }}"
+                src="{{ $heroImageUrl }}"
                 alt="{{ $heroData['image_alt'] ?? 'Homeopathy Pharma doctors' }}"
-                width="1040"
+                width="840"
                 height="751"
                 decoding="async"
                 fetchpriority="high"
